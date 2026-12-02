@@ -115,14 +115,6 @@ cd sarhad_web
 
 If git asks you to sign in to GitHub, use your GitHub username, and as the password a **personal access token** (GitHub > Settings > Developer settings > Personal access tokens). Or install **GitHub Desktop**, sign in, and use **File > Clone repository** to clone into `~/Projects`.
 
-**Until the latest changes are merged into `main`**, switch to the branch that has the new design and the sample menu:
-
-```bash
-git checkout claude/project-thread-o16am4
-```
-
-(After the pull requests are merged, skip this. `main` has everything.)
-
 Now install the project's own packages (takes 1 to 3 minutes):
 
 ```bash
@@ -363,7 +355,6 @@ pnpm db:reset
 | "The branch is closed" at checkout                                         | Someone changed the opening hours in **Branches**, or **Pause orders** is on. Fix it in the back office, or run `pnpm db:reset`.                                                                                           |
 | The order does not show on the board                                       | Make sure you are signed in as the right branch (Salmiya areas go to `salmiya@sarhad.test`, Capital areas to `manager@sarhad.test`), or use `owner@sarhad.test`. Online-paid orders appear only after payment is approved. |
 | Maps are blank                                                             | The free map tiles need an internet connection. Everything else still works.                                                                                                                                               |
-| `git checkout` says the branch does not exist                              | It was merged and deleted: use `git checkout main` and `git pull`.                                                                                                                                                         |
 
 ---
 
