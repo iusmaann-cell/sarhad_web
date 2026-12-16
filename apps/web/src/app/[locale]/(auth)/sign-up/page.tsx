@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AuthCard } from "@/components/auth/auth-card";
 import { SignUpForm } from "@/components/auth/sign-up-form";
 import { Link } from "@/i18n/navigation";
+import { safeNext } from "@/lib/form-state";
 
 export async function generateMetadata({
   params,
@@ -13,9 +14,9 @@ export async function generateMetadata({
   return { title: t("signUp") };
 }
 
-export default async function SignUpPage({ params }: PageProps<"/[locale]/sign-up">) {
+export default async function SignUpPage({ params, searchParams }: PageProps<"/[locale]/sign-up">) {
   setRequestLocale((await params).locale as Locale);
-  const t = await getTranslations("auth");
+  const [t, sp] = await Promise.all([getTranslations("auth"), searchParams]);
 
   return (
     <AuthCard
@@ -29,7 +30,7 @@ export default async function SignUpPage({ params }: PageProps<"/[locale]/sign-u
         </>
       }
     >
-      <SignUpForm />
+      <SignUpForm next={safeNext(typeof sp.next === "string" ? sp.next : undefined)} />
     </AuthCard>
   );
 }

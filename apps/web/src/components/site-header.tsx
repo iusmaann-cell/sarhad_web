@@ -4,7 +4,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
 import { Link } from "@/i18n/navigation";
-import { getUser } from "@/lib/auth";
+import { getUser, isGuest } from "@/lib/auth";
 
 import { CartButton } from "./cart/cart-button";
 import { LocaleSwitcher } from "./locale-switcher";
@@ -12,11 +12,14 @@ import { OrderChip } from "./order-start/order-chip";
 import { SignOutButton } from "./sign-out-button";
 
 export async function SiteHeader() {
-  const [t, tc, user] = await Promise.all([
+  const [t, tc, session] = await Promise.all([
     getTranslations("nav"),
     getTranslations("common"),
     getUser(),
   ]);
+  // A guest has a session (to follow their orders) but no account.
+  const guest = isGuest(session);
+  const user = guest ? null : session;
   const navLink =
     "hidden rounded-full px-3 py-2 text-sm font-semibold text-brand-cream/85 hover:bg-white/10 hover:text-brand-gold-light lg:inline-block";
 
@@ -41,7 +44,7 @@ export async function SiteHeader() {
           <Link href="/branches" className={navLink}>
             {t("branches")}
           </Link>
-          {user ? (
+          {session ? (
             <Link href="/orders" className={navLink}>
               {t("orders")}
             </Link>

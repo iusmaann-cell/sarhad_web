@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { CheckoutForm } from "@/components/checkout/checkout-form";
-import { redirect } from "@/i18n/navigation";
+import { CheckoutGate } from "@/components/checkout/checkout-gate";
 import { getBranches } from "@/lib/menu";
 import { allowTestGateway } from "@/lib/payments/gateways";
 import { hasAdminKey } from "@/lib/supabase/admin";
@@ -20,12 +20,25 @@ export async function generateMetadata({
   return { title: t("title") };
 }
 
-export default async function CheckoutPage({ params }: PageProps<"/[locale]/checkout">) {
+export default async function CheckoutPage({
+  params,
+  searchParams,
+}: PageProps<"/[locale]/checkout">) {
   const locale = (await params).locale as Locale;
   setRequestLocale(locale);
   const supabase = await createClient();
   const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user) redirect({ href: "/sign-in?next=/checkout", locale });
+  if (!auth.user) {
+    // Sign in (saved addresses, details filled in) or continue as a guest.
+    const t = await getTranslations("checkout");
+    return (
+      <div className="mx-auto grid max-w-5xl gap-6 px-4 py-8">
+        <h1 className="text-3xl font-extrabold">{t("title")}</h1>
+        <CheckoutGate failed={(await searchParams).guest === "failed"} />
+      </div>
+    );
+  }
+  const guest = Boolean(auth.user.is_anonymous);
 
   const [t, branches, { data: profile }, { data: addresses }, { data: providers }] =
     await Promise.all([
@@ -64,7 +77,8 @@ export default async function CheckoutPage({ params }: PageProps<"/[locale]/chec
           open: b.accepting_orders && isOpenAt(b.opening_hours, now, b.timezone),
         }))}
         profile={{ name: profile?.full_name ?? "", phone: profile?.phone ?? "" }}
-        addresses={addresses ?? []}
+        addresses={guest ? [] : (addresses ?? [])}
+        guest={guest}
         providers={online.map(({ id, name_en, name_ar }) => ({ id, name_en, name_ar }))}
       />
     </div>

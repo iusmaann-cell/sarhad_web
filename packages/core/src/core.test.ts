@@ -50,10 +50,20 @@ describe("validation", () => {
   });
 
   it("enforces the password rules", () => {
-    const base = { fullName: "Ali", email: "ali@example.com" };
+    const base = { fullName: "Ali", email: "ali@example.com", phone: "9999 1234" };
     expect(signUpSchema.safeParse({ ...base, password: "short1" }).success).toBe(false);
     expect(signUpSchema.safeParse({ ...base, password: "onlyletters" }).success).toBe(false);
     expect(signUpSchema.safeParse({ ...base, password: "letters123" }).success).toBe(true);
+  });
+
+  it("requires a mobile number to sign up", () => {
+    const r = signUpSchema.safeParse({
+      fullName: "Ali",
+      email: "ali@example.com",
+      password: "letters123",
+      phone: "",
+    });
+    expect(r.success).toBe(false);
   });
 
   it("requires matching passwords on reset", () => {

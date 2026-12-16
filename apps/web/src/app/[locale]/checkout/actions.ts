@@ -10,6 +10,9 @@ import {
   type OrderErrorCode,
 } from "@sarhad/core";
 
+import { getLocale } from "next-intl/server";
+
+import { redirect } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 
 export type PlaceOrderResult =
@@ -63,10 +66,9 @@ export async function placeOrder(input: {
     online: placed.payment_method === "online",
   };
 
-  if (c.type === "delivery" && input.saveAddress) {
+  // Guests have no address book.
+  if (c.type === "delivery" && input.saveAddress && !auth.user.is_anonymous) {
     const a = c.address;
-    // A saved address needs its map pin (the mobile app delivers by pin).
-    if (a.latitude == null || a.longitude == null) return done;
     const { data: same } = await supabase
       .from("customer_addresses")
       .select("id")
@@ -86,8 +88,9 @@ export async function placeOrder(input: {
       floor: a.floor ?? null,
       apartment: a.apartment ?? null,
       notes: a.notes ?? null,
-      latitude: a.latitude,
-      longitude: a.longitude,
+      // The pin is optional: delivery is by the listed area.
+      latitude: a.latitude ?? null,
+      longitude: a.longitude ?? null,
     });
   }
 
@@ -123,4 +126,19 @@ export async function quotePromo(input: {
     nameAr: q.name_ar,
     discountFils: q.discount_fils,
   };
+}
+
+/**
+ * Guest checkout: a Supabase anonymous session, so the guest can place the
+ * order, pay online and follow it like anyone else, without an account.
+ */
+export async function continueAsGuest(): Promise<void> {
+  const locale = await getLocale();
+  const supabase = await createClient();
+  const { data: auth } = await supabase.auth.getUser();
+  if (!auth.user) {
+    const { error } = await supabase.auth.signInAnonymously();
+    if (error) redirect({ href: "/checkout?guest=failed", locale });
+  }
+  redirect({ href: "/checkout", locale });
 }

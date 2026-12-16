@@ -256,6 +256,7 @@ export const ORDER_ERROR_CODES = [
   "promo_used_up",
   "promo_already_used",
   "promo_first_order",
+  "promo_sign_in",
   "promo_delivery_only",
 ] as const;
 

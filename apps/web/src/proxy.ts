@@ -6,8 +6,9 @@ import { refreshSession } from "./lib/supabase/proxy";
 
 const handleI18n = createIntlMiddleware(routing);
 
-// Pages that need a signed-in customer (without the locale prefix).
-const PROTECTED = ["/account", "/checkout", "/orders"];
+// Pages that need a session (without the locale prefix). Checkout is open to
+// everyone: it offers sign in or "continue as guest" first.
+const PROTECTED = ["/account", "/orders"];
 
 export async function proxy(request: NextRequest) {
   const response = handleI18n(request);

@@ -451,7 +451,8 @@
       "promo_already_used": "You have already used this promo code.",
       "promo_first_order": "This promo code is for your first order only.",
       "promo_delivery_only": "This promo code is for delivery orders.",
-      "area_unavailable": "We no longer deliver to this area. Choose another area or pick up instead."
+      "area_unavailable": "We no longer deliver to this area. Choose another area or pick up instead.",
+      "promo_sign_in": "Sign in to use this promo code."
     },
     "discount": "Discount",
     "promoCode": "Promo code",
@@ -465,7 +466,16 @@
     "pinOptionalHint": "Helps the driver find you faster.",
     "areaZoneInfo": "We deliver here · {fee} · about {minutes} min",
     "savedOtherArea": "Saved addresses in {area}",
-    "chooseFirst": "Choose delivery or pickup to continue."
+    "chooseFirst": "Choose delivery or pickup to continue.",
+    "gateAccountTitle": "Sign in for a faster checkout",
+    "gateAccountBody": "Pick one of your saved addresses or add a new one. Your name and mobile number are filled in for you, and your orders stay in your account.",
+    "gateSignIn": "Sign in",
+    "gateSignUp": "Create account",
+    "gateGuestTitle": "Order as a guest",
+    "gateGuestBody": "No account needed. You type in your name, mobile number and address. You can follow the order on this device.",
+    "gateGuest": "Continue as guest",
+    "guestFailed": "We couldn't start a guest order. Please try again, or sign in.",
+    "guestNote": "You're ordering as a guest. Fill in all the required details. Have an account?"
   },
   "orders": {
     "title": "My orders",

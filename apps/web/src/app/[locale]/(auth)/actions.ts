@@ -67,7 +67,9 @@ export async function signUp(_prev: FormState, formData: FormData): Promise<Form
   }
 
   // Email confirmation turned off: already signed in.
-  if (data.session) redirect({ href: "/account", locale });
+  if (data.session) {
+    redirect({ href: safeNext(formData.get("next")), locale });
+  }
 
   return { status: "success", values: { email: parsed.data.email } };
 }

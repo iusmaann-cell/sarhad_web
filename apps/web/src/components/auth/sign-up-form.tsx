@@ -9,7 +9,7 @@ import { initialFormState } from "@/lib/form-state";
 
 import { FormMessage, SubmitButton, TextField } from "./form-bits";
 
-export function SignUpForm() {
+export function SignUpForm({ next }: { next?: string }) {
   const t = useTranslations("auth");
   const [state, action] = useActionState(signUp, initialFormState);
 
@@ -24,6 +24,7 @@ export function SignUpForm() {
 
   return (
     <form action={action} className="grid gap-4" noValidate>
+      <input type="hidden" name="next" value={next ?? ""} />
       <FormMessage state={state} />
       <TextField name="fullName" autoComplete="name" label={t("fullName")} state={state} required />
       <TextField
@@ -44,6 +45,7 @@ export function SignUpForm() {
         label={t("phone")}
         hint={t("phoneHint")}
         state={state}
+        required
       />
       <TextField
         name="password"

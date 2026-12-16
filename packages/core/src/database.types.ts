@@ -174,8 +174,8 @@ export type Database = {
           id: string;
           is_default: boolean;
           label: string | null;
-          latitude: number;
-          longitude: number;
+          latitude: number | null;
+          longitude: number | null;
           notes: string | null;
           street: string;
           updated_at: string;
@@ -191,8 +191,8 @@ export type Database = {
           id?: string;
           is_default?: boolean;
           label?: string | null;
-          latitude: number;
-          longitude: number;
+          latitude?: number | null;
+          longitude?: number | null;
           notes?: string | null;
           street: string;
           user_id?: string;
