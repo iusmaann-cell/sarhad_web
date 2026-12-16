@@ -15,13 +15,13 @@ export function CartButton() {
   return (
     <Link
       href="/cart"
-      className="relative inline-flex size-11 items-center justify-center rounded-full hover:bg-secondary"
+      className="relative inline-flex size-11 items-center justify-center rounded-full text-brand-cream hover:bg-white/10 hover:text-brand-gold-light"
       aria-label={`${t("cart")} (${count})`}
       data-testid="cart-button"
     >
       <ShoppingBag className="size-5" aria-hidden />
       {count > 0 ? (
-        <span className="absolute -end-1 -top-1 flex min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-semibold text-primary-foreground tabular-nums">
+        <span className="absolute -end-1 -top-1 flex min-w-5 items-center justify-center rounded-full bg-brand-gold px-1 text-xs font-bold text-brand-maroon-deep tabular-nums">
           {count}
         </span>
       ) : null}

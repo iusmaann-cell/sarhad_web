@@ -57,14 +57,14 @@ export default async function MenuPage({ params, searchParams }: PageProps<"/[lo
         <>
           <nav
             aria-label={t("title")}
-            className="sticky top-[4.5rem] z-30 -mx-4 overflow-x-auto border-b border-[#1f1f1f] bg-black/95 px-4 py-3 backdrop-blur"
+            className="sticky top-[4.5rem] z-30 -mx-4 overflow-x-auto border-b border-border bg-background/95 px-4 py-3 backdrop-blur"
           >
             <ul className="flex gap-2 whitespace-nowrap">
               {menu.map((c) => (
                 <li key={c.id}>
                   <a
                     href={`#cat-${c.id}`}
-                    className="inline-flex h-10 items-center rounded-full border border-input bg-card px-4 text-sm font-semibold hover:border-brand-amber"
+                    className="inline-flex h-10 items-center rounded-full border border-input bg-card px-4 text-sm font-semibold hover:border-brand-red"
                   >
                     {localized(c, "name", locale)}
                   </a>

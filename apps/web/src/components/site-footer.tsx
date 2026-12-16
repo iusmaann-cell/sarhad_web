@@ -12,19 +12,19 @@ export async function SiteFooter() {
     getTranslations("nav"),
     getTranslations("start"),
   ]);
-  const link = "text-muted-foreground hover:text-foreground";
+  const link = "text-brand-cream/75 hover:text-brand-gold-light";
   return (
-    <footer className="border-t border-[#1f1f1f] bg-[#0b0b0b]">
+    <footer className="bg-badge border-t-4 border-double border-brand-gold">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-3">
         <div className="grid content-start gap-3">
           <Image
             src="/brand/logo.png"
             alt={t("brand")}
-            width={120}
-            height={108}
-            className="h-20 w-auto"
+            width={132}
+            height={140}
+            className="h-28 w-auto drop-shadow-[0_4px_10px_rgb(0_0_0/0.35)]"
           />
-          <p className="text-sm text-muted-foreground">{t("followUs")}</p>
+          <p className="text-sm text-brand-cream/75">{t("followUs")}</p>
         </div>
         <nav className="grid content-start gap-2 text-sm" aria-label={t("brand")}>
           <Link href="/menu" className={link}>
@@ -44,9 +44,9 @@ export async function SiteFooter() {
           </Link>
         </nav>
         <div className="grid content-start gap-2 text-sm">
-          <p className="font-bold">{t("contactUs")}</p>
+          <p className="font-bold text-brand-gold-light">{t("contactUs")}</p>
           <a href={telHref(CONTACT.phone)} className={`flex items-center gap-2 ${link}`}>
-            <Phone className="size-4 text-brand-amber" aria-hidden />
+            <Phone className="size-4 text-brand-gold" aria-hidden />
             <span dir="ltr">{CONTACT.phone}</span>
           </a>
           <a
@@ -55,16 +55,16 @@ export async function SiteFooter() {
             rel="noopener noreferrer"
             className={`flex items-center gap-2 ${link}`}
           >
-            <MessageCircle className="size-4 text-brand-amber" aria-hidden />
+            <MessageCircle className="size-4 text-brand-gold" aria-hidden />
             {ts("whatsapp")}
           </a>
           <a href={`mailto:${CONTACT.email}`} className={`flex items-center gap-2 ${link}`}>
-            <Mail className="size-4 text-brand-amber" aria-hidden />
+            <Mail className="size-4 text-brand-gold" aria-hidden />
             <span dir="ltr">{CONTACT.email}</span>
           </a>
         </div>
       </div>
-      <div className="border-t border-[#1f1f1f] px-4 py-4 text-center text-xs text-muted-foreground">
+      <div className="border-t border-brand-gold/25 bg-brand-maroon-ink/40 px-4 py-4 text-center text-xs text-brand-cream/70">
         © {new Date().getFullYear()} {t("brand")} · {t("tagline")}
       </div>
     </footer>

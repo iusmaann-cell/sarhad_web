@@ -18,18 +18,19 @@ export async function SiteHeader() {
     getUser(),
   ]);
   const navLink =
-    "hidden rounded-full px-3 py-2 text-sm font-semibold text-foreground/85 hover:bg-secondary hover:text-foreground lg:inline-block";
+    "hidden rounded-full px-3 py-2 text-sm font-semibold text-brand-cream/85 hover:bg-white/10 hover:text-brand-gold-light lg:inline-block";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#1f1f1f] bg-black/90 backdrop-blur">
+    <header className="bg-badge sticky top-0 z-40 border-b-2 border-brand-gold shadow-[0_6px_20px_-12px_rgb(42_6_5/0.8)]">
       <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center gap-2 px-4 sm:gap-3">
         <Link href="/" className="flex shrink-0 items-center gap-2" aria-label={tc("brand")}>
+          {/* The badge hangs below the bar a little, like a shop sign. */}
           <Image
             src="/brand/logo.png"
             alt=""
-            width={64}
-            height={58}
-            className="h-12 w-auto"
+            width={96}
+            height={102}
+            className="relative top-3 h-[4.75rem] w-auto drop-shadow-[0_4px_8px_rgb(0_0_0/0.35)]"
             priority
           />
         </Link>
@@ -56,7 +57,7 @@ export async function SiteHeader() {
                 asChild
                 variant="ghost"
                 size="icon"
-                className="rounded-full lg:hidden"
+                className="rounded-full text-brand-cream hover:bg-white/10 hover:text-brand-gold-light lg:hidden"
                 aria-label={t("account")}
               >
                 <Link href="/account">
@@ -64,7 +65,10 @@ export async function SiteHeader() {
                 </Link>
               </Button>
               <span className="hidden lg:inline-flex">
-                <SignOutButton label={t("signOut")} />
+                <SignOutButton
+                  label={t("signOut")}
+                  className="rounded-full border-brand-gold/70 bg-transparent text-brand-cream hover:bg-brand-gold hover:text-brand-maroon-deep"
+                />
               </span>
             </>
           ) : (
@@ -73,7 +77,7 @@ export async function SiteHeader() {
                 asChild
                 variant="ghost"
                 size="icon"
-                className="rounded-full sm:hidden"
+                className="rounded-full text-brand-cream hover:bg-white/10 hover:text-brand-gold-light sm:hidden"
                 aria-label={t("signIn")}
               >
                 <Link href="/sign-in">
@@ -82,7 +86,7 @@ export async function SiteHeader() {
               </Button>
               <Link
                 href="/sign-in"
-                className="hidden h-10 items-center rounded-full border border-input px-4 text-sm font-bold hover:border-brand-amber sm:inline-flex"
+                className="hidden h-10 items-center rounded-full border border-brand-gold/70 px-4 text-sm font-bold text-brand-cream hover:bg-brand-gold hover:text-brand-maroon-deep sm:inline-flex"
               >
                 {t("signIn")}
               </Link>

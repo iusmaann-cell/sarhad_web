@@ -26,11 +26,11 @@ export async function MenuItemCard({
   return (
     <article
       className={cn(
-        "flex flex-col overflow-hidden rounded-[1.25rem] border border-border bg-card transition-colors hover:border-[#3a3a3a]",
+        "flex flex-col overflow-hidden rounded-[1.25rem] border border-border bg-card transition-colors hover:border-brand-gold hover:shadow-md",
         !item.is_available && "opacity-60",
       )}
     >
-      <div className="relative aspect-[4/3] bg-[#1b1b1b]">
+      <div className="relative aspect-[4/3] bg-secondary">
         {img ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={img} alt={name} loading="lazy" className="size-full object-cover" />
@@ -41,19 +41,19 @@ export async function MenuItemCard({
               src="/brand/logo.png"
               alt=""
               width={120}
-              height={108}
-              className="h-1/2 w-auto opacity-20 grayscale"
+              height={127}
+              className="h-2/3 w-auto opacity-25 sepia"
             />
           </div>
         )}
         <div className="absolute start-3 top-3 flex flex-wrap gap-1.5">
           {item.is_featured ? (
-            <span className="rounded-full bg-primary px-2.5 py-1 text-xs font-bold text-black">
+            <span className="rounded-full bg-brand-gold px-2.5 py-1 text-xs font-bold text-brand-maroon-deep shadow-sm">
               {t("featured")}
             </span>
           ) : null}
           {!item.is_available ? (
-            <span className="rounded-full bg-black/80 px-2.5 py-1 text-xs font-bold text-muted-foreground">
+            <span className="rounded-full bg-brand-maroon-ink/85 px-2.5 py-1 text-xs font-bold text-brand-cream">
               {t("soldOut")}
             </span>
           ) : null}

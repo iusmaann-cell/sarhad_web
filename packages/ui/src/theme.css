@@ -1,30 +1,39 @@
 /*
  * Sarhad brand theme (shadcn/ui token names).
  * Import after `@import "tailwindcss";` in each Next.js app's globals.css.
- * Colours are placeholders until the final brand assets arrive.
+ * Colours come from the Anwar Sarhad logo (2026).
  */
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --radius: 0.75rem;
-  --background: oklch(0.985 0.008 80);
-  --foreground: oklch(0.2 0.02 40);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.02 40);
-  --primary: oklch(0.45 0.16 30);
-  --primary-foreground: oklch(0.98 0.01 80);
-  --secondary: oklch(0.94 0.03 80);
-  --secondary-foreground: oklch(0.3 0.05 40);
-  --muted: oklch(0.95 0.01 80);
-  --muted-foreground: oklch(0.5 0.02 40);
-  --accent: oklch(0.8 0.12 80);
-  --accent-foreground: oklch(0.25 0.04 40);
-  --destructive: oklch(0.55 0.22 27);
-  --destructive-foreground: oklch(0.98 0 0);
-  --success: oklch(0.55 0.13 150);
-  --border: oklch(0.9 0.015 70);
-  --input: oklch(0.88 0.015 70);
-  --ring: oklch(0.45 0.16 30);
+  --background: #fbf6ea;
+  --foreground: #2a0a07;
+  --card: #ffffff;
+  --card-foreground: #2a0a07;
+  --primary: #7a0d0d;
+  --primary-foreground: #fff6e0;
+  --secondary: #f4e8cc;
+  --secondary-foreground: #4a0606;
+  --muted: #f3ead7;
+  --muted-foreground: #6d5046;
+  --accent: #f2b705;
+  --accent-foreground: #4a0606;
+  --destructive: #c8102e;
+  --destructive-foreground: #ffffff;
+  --success: #1e7b45;
+  --border: #e6d6b3;
+  --input: #d6c193;
+  --ring: #c8102e;
+
+  /* Anwar Sarhad logo colours (maroon badge, gold trim, cream lettering, red ribbon). */
+  --brand-maroon: #6e0b0b;
+  --brand-maroon-deep: #4a0606;
+  --brand-maroon-ink: #2a0605;
+  --brand-gold: #f2b705;
+  --brand-gold-light: #ffd45c;
+  --brand-red: #c8102e;
+  --brand-cream: #fbf1d8;
 }
 
 .dark {
@@ -67,6 +76,13 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-brand-maroon: var(--brand-maroon);
+  --color-brand-maroon-deep: var(--brand-maroon-deep);
+  --color-brand-maroon-ink: var(--brand-maroon-ink);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-gold-light: var(--brand-gold-light);
+  --color-brand-red: var(--brand-red);
+  --color-brand-cream: var(--brand-cream);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);

@@ -311,7 +311,7 @@ export function CheckoutForm({
                         name="address"
                         checked={savedId === a.id}
                         onChange={() => setSavedId(a.id)}
-                        className="mt-1 accent-[var(--brand-orange)]"
+                        className="mt-1 accent-[var(--brand-red)]"
                       />
                       <span className="text-sm">
                         {a.area}, {t("block")} {a.block}, {t("street")} {a.street}, {t("building")}{" "}
@@ -325,7 +325,7 @@ export function CheckoutForm({
                       name="address"
                       checked={savedId === null}
                       onChange={() => setSavedId(null)}
-                      className="accent-[var(--brand-orange)]"
+                      className="accent-[var(--brand-red)]"
                     />
                     <span className="text-sm font-medium">{t("newAddress")}</span>
                   </label>
@@ -488,7 +488,7 @@ export function CheckoutForm({
                     name="payment"
                     checked={providerId === o.id}
                     onChange={() => setProviderId(o.id)}
-                    className="accent-[var(--brand-orange)]"
+                    className="accent-[var(--brand-red)]"
                   />
                   <o.Icon className="size-5 text-primary" aria-hidden /> {o.label}
                 </label>

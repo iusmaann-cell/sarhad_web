@@ -86,20 +86,20 @@ export function CartView() {
             );
           })}
         </ul>
-        <Link href="/menu" className="py-2 font-bold text-brand-amber hover:underline">
+        <Link href="/menu" className="py-2 font-bold text-brand-red hover:underline">
           + {t("addMore")}
         </Link>
       </div>
 
       <div className="grid gap-3 rounded-[1.25rem] border border-border bg-card p-5 lg:sticky lg:top-24">
-        <div className="flex justify-between text-[#c8c8c8]">
+        <div className="flex justify-between text-muted-foreground">
           <span>{t("subtotal")}</span>
           <span className="tabular-nums" data-testid="cart-subtotal">
             {formatPrice(subtotal, locale)}
           </span>
         </div>
         {start?.type === "delivery" ? (
-          <div className="flex justify-between text-[#c8c8c8]">
+          <div className="flex justify-between text-muted-foreground">
             <span>{t("deliveryAtCheckout")}</span>
             <span className="tabular-nums">
               {start.area.fee_fils === 0 ? tco("free") : formatPrice(start.area.fee_fils, locale)}

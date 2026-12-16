@@ -30,7 +30,7 @@ export function DeleteAccount() {
       </Button>
       <dialog
         ref={dialog}
-        className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-xl border bg-background p-0 text-foreground shadow-xl backdrop:bg-black/40"
+        className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-xl border bg-background p-0 text-foreground shadow-xl backdrop:bg-[#2a0605]/50"
         aria-label={t("deleteAccount")}
       >
         <div className="grid gap-4 p-5">

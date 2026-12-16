@@ -35,7 +35,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     <html
       lang={locale}
       dir={getDirection(locale)}
-      className={`${latin.variable} ${arabic.variable} ${script.variable} ${arabicDisplay.variable} h-full bg-black antialiased`}
+      className={`${latin.variable} ${arabic.variable} ${script.variable} ${arabicDisplay.variable} h-full bg-background antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <NextIntlClientProvider>

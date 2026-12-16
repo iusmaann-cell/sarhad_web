@@ -21,7 +21,7 @@ The steps are written for a **Mac** (Apple chip or Intel). Windows notes are at 
 
 **Sample data**
 
-- **2 branches**: _Sarhad Chicken - Kuwait City_ and _Sarhad Chicken - Salmiya_. Both are set to "open all day" so you can test at any hour. Set real hours later in the back office under **Branches**.
+- **2 branches**: _Anwar Sarhad - Kuwait City_ and _Anwar Sarhad - Salmiya_. Both are set to "open all day" so you can test at any hour. Set real hours later in the back office under **Branches**.
 - **Delivery areas**:
   - City **Capital**: Sharq, Qibla, Dasman, Mirqab, Bneid Al-Gar. Orders go to the **Kuwait City** branch. Fee KWD 0.500, minimum order KWD 3.000.
   - City **Hawalli**: Hawalli, Salmiya, Jabriya, Rumaithiya, Salwa. Orders go to the **Salmiya** branch. Fee KWD 0.750, minimum order KWD 4.000.

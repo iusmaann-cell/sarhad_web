@@ -1,4 +1,5 @@
 import { Button } from "@sarhad/ui";
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
 import { signOut } from "@/app/actions";
@@ -16,28 +17,43 @@ export default async function ConsoleLayout({ children }: LayoutProps<"/">) {
 
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
-      <aside className="flex print:hidden flex-col gap-6 border-b bg-card p-4 md:w-64 md:border-b-0 md:border-e">
-        <div>
-          <p className="text-lg font-bold text-primary">{tc("brand")}</p>
-          <p className="text-xs text-muted-foreground">{t("title")}</p>
+      <aside className="bg-badge flex print:hidden flex-col gap-6 border-b-4 border-brand-gold p-4 md:sticky md:top-0 md:h-screen md:w-64 md:overflow-y-auto md:border-b-0 md:border-e-4 md:border-double">
+        <div className="flex items-center gap-3">
+          <Image
+            src="/brand/logo.png"
+            alt=""
+            width={56}
+            height={59}
+            className="h-14 w-auto drop-shadow-[0_3px_6px_rgb(0_0_0/0.35)]"
+            priority
+          />
+          <div>
+            <p className="text-lg leading-tight font-bold text-brand-cream">{tc("brand")}</p>
+            <p className="text-xs text-brand-gold-light">{t("title")}</p>
+          </div>
         </div>
         <ConsoleNav isAdmin={staff.isAdmin} />
-        <div className="mt-auto grid gap-2 border-t pt-4 text-sm">
+        <div className="mt-auto grid gap-2 border-t border-brand-gold/30 pt-4 text-sm">
           <div>
-            <p className="font-medium">{staff.name}</p>
-            <p className="text-xs text-muted-foreground">{t(`roles.${staff.primaryRole}`)}</p>
+            <p className="font-medium text-brand-cream">{staff.name}</p>
+            <p className="text-xs text-brand-cream/70">{t(`roles.${staff.primaryRole}`)}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <LocaleToggle />
+            <LocaleToggle buttonClassName="text-brand-cream hover:bg-white/10 hover:text-brand-gold-light" />
             <form action={signOut}>
-              <Button type="submit" variant="outline" size="sm">
+              <Button
+                type="submit"
+                variant="outline"
+                size="sm"
+                className="border-brand-gold/70 bg-transparent text-brand-cream hover:bg-brand-gold hover:text-brand-maroon-deep"
+              >
                 {tn("signOut")}
               </Button>
             </form>
           </div>
         </div>
       </aside>
-      <main className="flex-1 p-4 md:p-8 print:p-0">{children}</main>
+      <main className="min-w-0 flex-1 p-4 md:p-8 print:p-0">{children}</main>
     </div>
   );
 }
