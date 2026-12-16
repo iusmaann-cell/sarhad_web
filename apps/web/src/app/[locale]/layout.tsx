@@ -29,7 +29,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const { areas, branches, start } = await getOrderStart();
+  const { areas, branches, closedBranchIds, start, lost } = await getOrderStart();
 
   return (
     <html
@@ -40,7 +40,13 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <NextIntlClientProvider>
           <CartProvider>
-            <OrderStartProvider initial={start} areas={areas} branches={branches}>
+            <OrderStartProvider
+              initial={start}
+              lost={lost}
+              areas={areas}
+              branches={branches}
+              closedBranchIds={closedBranchIds}
+            >
               <SiteHeader />
               <main className="flex-1">{children}</main>
               <SiteFooter />

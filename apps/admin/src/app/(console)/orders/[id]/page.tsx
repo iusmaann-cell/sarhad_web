@@ -8,7 +8,7 @@ import { notFound } from "next/navigation";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 
 import { AutoRefresh } from "@/components/orders/auto-refresh";
-import { PrintButton } from "@/components/orders/print-button";
+import { PrintReceiptButton } from "@/components/orders/print-button";
 import { StatusActions } from "@/components/orders/status-actions";
 import { getOrderDetail } from "@/lib/orders";
 import { requireStaff } from "@/lib/staff";
@@ -61,7 +61,7 @@ export default async function OrderDetailPage({ params }: PageProps<"/orders/[id
           <Badge variant={order.status === "cancelled" ? "muted" : "default"}>
             {ts(order.status)}
           </Badge>
-          <PrintButton label={t("print")} />
+          <PrintReceiptButton orderId={order.id} label={t("printReceipt")} />
         </div>
       </div>
 

@@ -5,7 +5,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
-select plan(17);
+select plan(20);
 
 insert into auth.users (id, email, aud, role) values
   ('a9000000-0000-4000-8000-000000000001', 'acust@t.test', 'authenticated', 'authenticated'),
@@ -108,6 +108,23 @@ select throws_ok(
 select throws_ok(
   $$select public.place_order('{"client_ref":"99999999-0000-4000-8000-000000000004","delivery_area_id":"f9000000-0000-4000-8000-000000000001","type":"delivery","customer_name":"Ali","customer_phone":"50000000","address":{"block":"1","street":"2","building":"3"},"items":[{"item_id":"d9000000-0000-4000-8000-000000000001","quantity":1}]}')$$,
   'P0001', 'below_minimum', 'the area''s zone minimum order applies');
+reset role;
+
+-- A paused branch ("Stop orders") drops out of the area list and refuses orders.
+update public.branches set accepting_orders = false where id = 'b9000000-0000-4000-8000-000000000001';
+set local role anon;
+select is(
+  (select count(*)::int from public.list_delivery_areas() where name_en = 'Alpha'), 0,
+  'areas only a paused branch delivers to are hidden');
+select is(
+  (select branch_slug from public.list_delivery_areas() where name_en = 'Gamma'), 'a-west',
+  'an area another branch also delivers to stays listed, through that branch');
+reset role;
+set local role authenticated;
+set local request.jwt.claims = '{"sub":"a9000000-0000-4000-8000-000000000001","role":"authenticated"}';
+select throws_ok(
+  $$select public.place_order('{"client_ref":"99999999-0000-4000-8000-000000000005","delivery_area_id":"f9000000-0000-4000-8000-000000000001","type":"delivery","customer_name":"Ali","customer_phone":"50000000","address":{"block":"1","street":"2","building":"3"},"items":[{"item_id":"d9000000-0000-4000-8000-000000000001","quantity":1}]}')$$,
+  'P0001', 'branch_closed', 'a paused branch refuses delivery orders');
 
 select * from finish();
 rollback;

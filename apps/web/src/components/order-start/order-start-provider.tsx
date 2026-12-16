@@ -19,6 +19,10 @@ type Ctx = {
   start: OrderStart | null;
   /** Branch whose menu applies to the current choice. */
   branchId: string | null;
+  /** False when that branch is paused or outside its opening hours right now. */
+  branchOpen: boolean;
+  /** The saved choice stopped working (branch paused or area removed). */
+  lost: boolean;
   openChooser: () => void;
 };
 
@@ -44,13 +48,17 @@ function saveCookie(start: OrderStart) {
 
 export function OrderStartProvider({
   initial,
+  lost: initialLost = false,
   areas,
   branches,
+  closedBranchIds = [],
   children,
 }: {
   initial: OrderStart | null;
+  lost?: boolean;
   areas: DeliveryAreaOption[];
   branches: StartBranch[];
+  closedBranchIds?: string[];
   children: React.ReactNode;
 }) {
   const router = useRouter();
@@ -58,10 +66,11 @@ export function OrderStartProvider({
   const { cart, ready, replace } = useCart();
   const [start, setStart] = useState<OrderStart | null>(initial);
   const [open, setOpen] = useState(false);
+  const [lost, setLost] = useState(initialLost);
 
   // First visit: ask delivery or pickup before anything else.
   useEffect(() => {
-    if (start || QUIET_PATHS.some((p) => pathname.startsWith(p))) return;
+    if (start || (!lost && QUIET_PATHS.some((p) => pathname.startsWith(p)))) return;
     // Opening the dialog has to wait for the browser (it is a modal <dialog>).
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setOpen(true);
@@ -81,6 +90,7 @@ export function OrderStartProvider({
     (next: OrderStart) => {
       saveCookie(next);
       setStart(next);
+      setLost(false);
       setOpen(false);
       if (pathname === "/menu" || pathname === "/cart" || pathname === "/checkout") {
         router.refresh();
@@ -91,10 +101,17 @@ export function OrderStartProvider({
     [pathname, router],
   );
 
-  const value = useMemo<Ctx>(
-    () => ({ start, branchId: orderStartBranchId(start), openChooser: () => setOpen(true) }),
-    [start],
-  );
+  const closedKey = closedBranchIds.join(",");
+  const value = useMemo<Ctx>(() => {
+    const branchId = orderStartBranchId(start);
+    return {
+      start,
+      branchId,
+      branchOpen: !branchId || !closedKey.split(",").includes(branchId),
+      lost,
+      openChooser: () => setOpen(true),
+    };
+  }, [start, lost, closedKey]);
 
   return (
     <OrderStartCtx.Provider value={value}>
@@ -105,6 +122,7 @@ export function OrderStartProvider({
         areas={areas}
         branches={branches}
         current={start}
+        lost={lost}
         onChoose={choose}
       />
     </OrderStartCtx.Provider>
