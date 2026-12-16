@@ -29,6 +29,7 @@ Order of work:
 4. **Authentication > Emails**: paste `supabase/templates/confirmation.html` into _Confirm signup_ and `supabase/templates/recovery.html` into _Reset password_.
 5. **Authentication > SMTP**: connect an email sender. Supabase's built-in sender is limited to a few emails per hour and is meant for testing only. Free tiers that are enough to start: Resend, Brevo or Amazon SES. Use an address on the restaurant's own domain (e.g. `no-reply@sarhad.com.kw`) and add the SPF/DKIM records the provider gives you.
 6. **Authentication > Sign in / Providers > Email**: keep _Confirm email_ on; set minimum password length 8, letters and digits.
+   Also turn on **Allow anonymous sign-ins**: guest checkout ("Continue as guest") uses them. Keep the default rate limit (30 guest sessions per hour per IP); if bots start creating guest sessions, turn on CAPTCHA under **Authentication > Attack protection**. Old guest sessions with no orders can be deleted from **Authentication > Users** (filter: anonymous).
 7. **Project settings > API**: copy the project URL, the publishable (anon) key and the secret (service role) key for the next step.
 
 Free plan note: Supabase pauses free projects after a week with no activity and keeps daily backups for a short time only. A live restaurant gets activity every day, but move to the Pro plan once orders are flowing if you want point-in-time backups and no pausing risk.

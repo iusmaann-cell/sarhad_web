@@ -32,7 +32,8 @@ export const signInSchema = z.object({
 export const signUpSchema = z.object({
   fullName: z.string().trim().min(2, "nameTooShort").max(80),
   email: emailSchema,
-  phone: z.union([kuwaitPhoneSchema, z.literal("").transform(() => undefined)]).optional(),
+  // Required: checkout fills it in for signed-in customers.
+  phone: z.string().trim().min(1, "required").pipe(kuwaitPhoneSchema),
   password: passwordSchema,
 });
 

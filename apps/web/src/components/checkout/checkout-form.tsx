@@ -72,10 +72,13 @@ export function CheckoutForm({
   profile,
   addresses,
   providers,
+  guest = false,
 }: {
   branches: CheckoutBranch[];
   profile: { name: string; phone: string };
   addresses: Tables<"customer_addresses">[];
+  /** Ordering without an account: no address book, contact details typed in. */
+  guest?: boolean;
   /** Active online payment options (cash is always offered). */
   providers: { id: string; name_en: string; name_ar: string }[];
 }) {
@@ -264,7 +267,7 @@ export function CheckoutForm({
         clientRef,
         cart,
         checkout,
-        saveAddress: !saved && saveAddress && pin !== null,
+        saveAddress: !guest && !saved && saveAddress,
         promoCode: promo?.code ?? null,
         providerId,
       });
@@ -292,6 +295,20 @@ export function CheckoutForm({
           <Alert variant="destructive">{t("branchClosedNow", { branch: branchName })}</Alert>
         ) : null}
         {removed > 0 ? <Alert>{tc("removedItems", { count: removed })}</Alert> : null}
+        {guest ? (
+          <p
+            className="rounded-[1.25rem] border border-brand-gold/60 bg-card p-4 text-sm"
+            data-testid="guest-note"
+          >
+            {t("guestNote")}{" "}
+            <Link
+              href="/sign-in?next=/checkout"
+              className="font-bold text-brand-red hover:underline"
+            >
+              {t("gateSignIn")}
+            </Link>
+          </p>
+        ) : null}
 
         <OrderStartCard />
 
@@ -402,11 +419,13 @@ export function CheckoutForm({
                       <p className="text-sm text-destructive">{err("address.latitude")}</p>
                     ) : null}
                   </div>
-                  <Checkbox
-                    label={t("saveAddress")}
-                    checked={saveAddress}
-                    onChange={(e) => setSaveAddress(e.target.checked)}
-                  />
+                  {guest ? null : (
+                    <Checkbox
+                      label={t("saveAddress")}
+                      checked={saveAddress}
+                      onChange={(e) => setSaveAddress(e.target.checked)}
+                    />
+                  )}
                 </>
               ) : null}
 

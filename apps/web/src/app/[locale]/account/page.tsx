@@ -27,7 +27,8 @@ export default async function AccountPage({ params }: PageProps<"/[locale]/accou
 
   const supabase = await createClient();
   const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user) redirect({ href: "/sign-in?next=/account", locale });
+  // Guests have no account page: they sign in or create one.
+  if (!auth.user || auth.user.is_anonymous) redirect({ href: "/sign-in?next=/account", locale });
   const user = auth.user!;
 
   const { data: profile } = await supabase

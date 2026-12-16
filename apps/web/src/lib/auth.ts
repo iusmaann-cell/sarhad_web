@@ -10,3 +10,8 @@ export async function getUser() {
   const { data } = await supabase.auth.getUser();
   return data.user;
 }
+
+/** A guest: ordering through an anonymous session, without an account. */
+export function isGuest(user: { is_anonymous?: boolean } | null | undefined): boolean {
+  return Boolean(user?.is_anonymous);
+}
