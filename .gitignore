@@ -35,3 +35,8 @@ supabase/.temp/
 *.log
 .vercel
 apps/*/public/maplibre/
+
+# cloudflare
+.open-next/
+.wrangler/
+.dev.vars*
