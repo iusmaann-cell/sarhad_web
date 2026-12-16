@@ -14,7 +14,12 @@ export function LocaleSwitcher() {
   const next = otherLocale(locale);
 
   return (
-    <Button asChild variant="ghost" size="sm">
+    <Button
+      asChild
+      variant="ghost"
+      size="sm"
+      className="rounded-full text-brand-cream hover:bg-white/10 hover:text-brand-gold-light"
+    >
       <Link href={pathname} locale={next} hrefLang={next} aria-label={t("language")}>
         <Languages aria-hidden />
         <span lang={next} className="hidden sm:inline">

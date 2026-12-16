@@ -13,8 +13,8 @@ export function AuthCard({
   footer?: ReactNode;
 }) {
   return (
-    <div className="mx-auto flex w-full max-w-md flex-col gap-4 px-4 py-10 sm:py-16">
-      <Card>
+    <div className="mx-auto flex w-full max-w-md flex-col gap-4 px-4 pt-6 pb-10 sm:pb-16">
+      <Card className="border-t-4 border-t-brand-gold shadow-md">
         <CardHeader>
           <CardTitle>{title}</CardTitle>
           {description ? <CardDescription>{description}</CardDescription> : null}

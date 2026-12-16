@@ -29,12 +29,12 @@ export function OrderChip({ className }: { className?: string }) {
       type="button"
       onClick={openChooser}
       className={cn(
-        "inline-flex h-11 min-w-0 items-center gap-2 rounded-full border border-input bg-card px-4 text-sm font-semibold hover:border-brand-amber",
+        "inline-flex h-11 min-w-0 items-center gap-2 rounded-full border border-brand-gold/60 bg-card px-4 text-sm font-semibold text-foreground hover:border-brand-gold",
         className,
       )}
       data-testid="order-chip"
     >
-      <Icon className="size-4 shrink-0 text-brand-amber" aria-hidden />
+      <Icon className="size-4 shrink-0 text-brand-red" aria-hidden />
       <span className="truncate sm:hidden">{short}</span>
       <span className="hidden truncate sm:inline">{label}</span>
       <span className="sr-only">· {t("change")}</span>
@@ -52,7 +52,7 @@ export function OrderStartCard() {
   return (
     <div className="flex items-center gap-3 rounded-[1.25rem] border border-border bg-card p-4">
       <span
-        className="flex size-11 shrink-0 items-center justify-center rounded-xl text-black"
+        className="flex size-11 shrink-0 items-center justify-center rounded-xl text-brand-maroon"
         style={{ backgroundImage: "var(--brand-gradient)" }}
       >
         <Icon className="size-5" aria-hidden />
@@ -74,7 +74,7 @@ export function OrderStartCard() {
       <button
         type="button"
         onClick={openChooser}
-        className="h-11 shrink-0 rounded-full px-3 font-bold text-brand-amber hover:underline"
+        className="h-11 shrink-0 rounded-full px-3 font-bold text-brand-red hover:underline"
       >
         {t("change")}
       </button>

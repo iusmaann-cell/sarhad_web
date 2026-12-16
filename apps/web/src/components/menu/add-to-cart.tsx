@@ -128,21 +128,21 @@ export function AddToCart({ item, branchId }: { item: MenuItem; branchId: string
 
       <dialog
         ref={dialog}
-        className="m-auto w-[min(32rem,calc(100vw-2rem))] rounded-[1.75rem] border border-border bg-card p-0 text-foreground shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm"
+        className="m-auto w-[min(32rem,calc(100vw-2rem))] rounded-[1.75rem] border border-border bg-card p-0 text-foreground shadow-2xl backdrop:bg-[#2a0605]/75 backdrop:backdrop-blur-sm"
         aria-label={name}
       >
         <form onSubmit={submit} className="grid max-h-[85vh] grid-rows-[auto_1fr_auto]">
           <div className="flex items-start justify-between gap-4 border-b p-4">
             <div>
               <h2 className="text-xl font-extrabold">{name}</h2>
-              <p className="font-bold tabular-nums text-brand-amber">
+              <p className="font-bold tabular-nums text-brand-red">
                 {formatPrice(item.price_fils, locale)}
               </p>
             </div>
             <button
               type="button"
               onClick={() => dialog.current?.close()}
-              className="flex size-10 items-center justify-center rounded-full bg-secondary hover:bg-[#262626]"
+              className="flex size-10 items-center justify-center rounded-full bg-secondary hover:bg-muted"
               aria-label={t("close")}
             >
               <X className="size-5" />
@@ -151,7 +151,7 @@ export function AddToCart({ item, branchId }: { item: MenuItem; branchId: string
 
           <div className="grid gap-5 overflow-y-auto p-4">
             {otherBranch ? (
-              <p className="rounded-xl bg-brand-amber/10 p-3 text-sm text-brand-amber">
+              <p className="rounded-xl bg-brand-red/10 p-3 text-sm text-brand-red">
                 {t("otherBranchCart")}
               </p>
             ) : null}
@@ -173,7 +173,7 @@ export function AddToCart({ item, branchId }: { item: MenuItem; branchId: string
                   {g.options.map((o) => (
                     <label
                       key={o.id}
-                      className="flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-xl border-2 border-border bg-black px-3 py-2 font-medium has-[:checked]:border-primary has-[:checked]:bg-primary/10"
+                      className="flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-xl border-2 border-border bg-background px-3 py-2 font-medium has-[:checked]:border-primary has-[:checked]:bg-primary/10"
                     >
                       <span className="flex items-center gap-3">
                         <input
@@ -181,7 +181,7 @@ export function AddToCart({ item, branchId }: { item: MenuItem; branchId: string
                           name={`g-${g.id}`}
                           checked={selected.includes(o.id)}
                           onChange={() => toggle(g.id, o.id, single)}
-                          className="size-[18px] accent-[var(--brand-orange)]"
+                          className="size-[18px] accent-[var(--brand-red)]"
                         />
                         {localized(o, "name", locale)}
                       </span>

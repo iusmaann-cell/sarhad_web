@@ -314,7 +314,7 @@ export function ZoneMap({ zones, center, pin, editable, onZoneClick, className }
         dir="ltr"
         data-testid="zone-map"
         data-ready={ready ? "true" : "false"}
-        className="h-[420px] w-full overflow-hidden rounded-lg border bg-muted"
+        className="relative h-[420px] w-full overflow-hidden rounded-lg border bg-muted"
       />
       {editable ? (
         <p className="mt-2 text-sm text-muted-foreground">

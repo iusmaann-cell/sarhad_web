@@ -58,7 +58,7 @@ export function OrderStartDialog({ open, onClose, areas, branches, current, onCh
         if (e.target === e.currentTarget) onClose();
       }}
       aria-labelledby="start-title"
-      className="m-auto max-h-[92dvh] w-[min(100%-2rem,30rem)] overflow-visible bg-transparent p-0 text-foreground backdrop:bg-black/75 backdrop:backdrop-blur-sm max-sm:mb-0 max-sm:w-full"
+      className="m-auto max-h-[92dvh] w-[min(100%-2rem,30rem)] overflow-visible bg-transparent p-0 text-foreground backdrop:bg-[#2a0605]/75 backdrop:backdrop-blur-sm max-sm:mb-0 max-sm:w-full"
     >
       <div className="relative flex max-h-[92dvh] flex-col overflow-y-auto rounded-[1.75rem] border border-border bg-card p-6 shadow-2xl max-sm:rounded-b-none">
         <div
@@ -113,11 +113,11 @@ function StepHeader({
             type="button"
             onClick={onBack}
             aria-label={t("back")}
-            className="flex size-11 items-center justify-center rounded-full bg-secondary hover:bg-[#262626]"
+            className="flex size-11 items-center justify-center rounded-full bg-secondary hover:bg-muted"
           >
             <ArrowLeft className="size-5 rtl:rotate-180" aria-hidden />
           </button>
-          {label ? <span className="font-bold text-brand-amber">{label}</span> : null}
+          {label ? <span className="font-bold text-brand-red">{label}</span> : null}
         </div>
       ) : null}
       <div>
@@ -137,10 +137,10 @@ function TypeStep({ onPick, onClose }: { onPick: (s: Step) => void; onClose: () 
     <button
       type="button"
       onClick={() => onPick(value)}
-      className="group flex items-center gap-4 rounded-[1.25rem] border-2 border-border bg-black p-4 text-start transition-colors hover:border-primary focus-visible:border-primary"
+      className="group flex items-center gap-4 rounded-[1.25rem] border-2 border-border bg-background p-4 text-start transition-colors hover:border-primary focus-visible:border-primary"
     >
       <span
-        className="flex size-14 shrink-0 items-center justify-center rounded-2xl text-black"
+        className="flex size-14 shrink-0 items-center justify-center rounded-2xl text-brand-maroon"
         style={{ backgroundImage: "var(--brand-gradient)" }}
       >
         <Icon className="size-7" aria-hidden />
@@ -157,7 +157,7 @@ function TypeStep({ onPick, onClose }: { onPick: (s: Step) => void; onClose: () 
         type="button"
         onClick={onClose}
         aria-label={t("close")}
-        className="absolute end-4 top-4 flex size-10 items-center justify-center rounded-full bg-secondary hover:bg-[#262626]"
+        className="absolute end-4 top-4 flex size-10 items-center justify-center rounded-full bg-secondary hover:bg-muted"
       >
         <X className="size-5" aria-hidden />
       </button>
@@ -165,7 +165,7 @@ function TypeStep({ onPick, onClose }: { onPick: (s: Step) => void; onClose: () 
         src="/brand/logo.png"
         alt={tc("brand")}
         width={160}
-        height={144}
+        height={170}
         className="mx-auto h-28 w-auto"
         priority
       />
@@ -237,7 +237,7 @@ function DeliveryStep({
                   setAreaId("");
                   setQuery("");
                 }}
-                className="h-14 w-full appearance-none rounded-2xl border-2 border-input bg-black px-4 pe-11 text-base font-semibold focus-visible:border-brand-amber focus-visible:outline-none"
+                className="h-14 w-full appearance-none rounded-2xl border-2 border-input bg-background px-4 pe-11 text-base font-semibold focus-visible:border-brand-red focus-visible:outline-none"
               >
                 <option value="" disabled>
                   {t("chooseCity")}
@@ -270,7 +270,7 @@ function DeliveryStep({
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder={t("searchAreas")}
                     aria-label={t("searchAreas")}
-                    className="h-11 w-full rounded-xl border border-input bg-black ps-9 pe-3 text-base focus-visible:border-brand-amber focus-visible:outline-none"
+                    className="h-11 w-full rounded-xl border border-input bg-background ps-9 pe-3 text-base focus-visible:border-brand-red focus-visible:outline-none"
                   />
                 </div>
               ) : null}
@@ -281,7 +281,7 @@ function DeliveryStep({
                   shown.map((a) => (
                     <label
                       key={a.area_id}
-                      className="flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-xl border-2 border-border bg-black px-4 py-2 font-semibold has-[:checked]:border-primary has-[:checked]:bg-primary/10 has-[:focus-visible]:border-brand-amber"
+                      className="flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-xl border-2 border-border bg-background px-4 py-2 font-semibold has-[:checked]:border-primary has-[:checked]:bg-primary/10 has-[:focus-visible]:border-brand-red"
                     >
                       <input
                         type="radio"
@@ -328,7 +328,7 @@ function DeliveryStep({
       <button
         type="button"
         onClick={onNotListed}
-        className="h-12 rounded-full border-2 border-input font-bold text-brand-amber hover:border-brand-amber"
+        className="h-12 rounded-full border-2 border-input font-bold text-brand-red hover:border-brand-red"
       >
         {t("notListed")}
       </button>
@@ -348,9 +348,9 @@ function NotListedStep({ onBack, onPickup }: { onBack: () => void; onPickup: () 
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="flex min-h-16 items-center gap-4 rounded-2xl border border-border bg-black p-3 text-foreground no-underline hover:border-brand-amber"
+      className="flex min-h-16 items-center gap-4 rounded-2xl border border-border bg-background p-3 text-foreground no-underline hover:border-brand-red"
     >
-      <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-brand-amber">
+      <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-brand-red">
         <Icon className="size-5" aria-hidden />
       </span>
       <span className="grid">
@@ -407,14 +407,14 @@ function PickupStep({
           {branches.map((b) => (
             <label
               key={b.id}
-              className="flex cursor-pointer items-start gap-3 rounded-2xl border-2 border-border bg-black p-4 has-[:checked]:border-primary has-[:checked]:bg-primary/10 has-[:focus-visible]:border-brand-amber"
+              className="flex cursor-pointer items-start gap-3 rounded-2xl border-2 border-border bg-background p-4 has-[:checked]:border-primary has-[:checked]:bg-primary/10 has-[:focus-visible]:border-brand-red"
             >
               <input
                 type="radio"
                 name="start-branch"
                 checked={id === b.id}
                 onChange={() => setId(b.id)}
-                className="mt-1 size-[18px] accent-[var(--brand-orange)]"
+                className="mt-1 size-[18px] accent-[var(--brand-red)]"
               />
               <span className="grid flex-1 gap-1">
                 <span className="flex flex-wrap items-center justify-between gap-2">

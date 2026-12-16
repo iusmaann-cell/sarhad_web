@@ -1,7 +1,7 @@
 {
   "common": {
-    "brand": "Sarhad Chicken",
-    "tagline": "Crispy fried chicken, delivered across Kuwait",
+    "brand": "Anwar Sarhad",
+    "tagline": "Fried chicken since 1980, delivered across Kuwait",
     "language": "Language",
     "switchLanguage": "العربية",
     "loading": "Loading…",
@@ -30,7 +30,8 @@
     "selectBranch": "Choose branch",
     "notFound": "Not found",
     "contactUs": "Contact us",
-    "followUs": "Order online, delivered across Kuwait."
+    "followUs": "Order online, delivered across Kuwait.",
+    "since": "Since 1980"
   },
   "nav": {
     "home": "Home",
@@ -45,15 +46,15 @@
     "orders": "My orders"
   },
   "home": {
-    "heroTitle": "Welcome to Sarhad",
-    "heroBody": "Fried chicken cooked fresh when you order. Get it delivered across Kuwait or pick it up from your nearest Sarhad branch.",
+    "heroTitle": "Welcome to Anwar Sarhad",
+    "heroBody": "Fried chicken cooked fresh when you order. Get it delivered across Kuwait or pick it up from your nearest Anwar Sarhad branch.",
     "orderNow": "Order now",
     "ourBranches": "Our branches",
     "noBranches": "Branches will appear here soon.",
     "delivery": "Delivery",
     "pickup": "Pickup",
     "call": "Call",
-    "heroKicker": "Fried chicken · Kuwait",
+    "heroKicker": "Since 1980 · Kuwait",
     "heroTitleScript": "Crispy outside.",
     "heroTitleRest": "Juicy inside.",
     "startOrder": "Order now",
@@ -68,9 +69,11 @@
     "perkType": "Delivery or pickup",
     "perkPay": "Cash, KNET or card",
     "perkTrack": "Live order tracking",
-    "mascotAlt": "Sarhad Chicken chef presenting a plate of fried chicken",
+    "mascotAlt": "Anwar Sarhad chef presenting a plate of fried chicken",
     "popular": "Popular right now",
-    "seeMenu": "See full menu"
+    "seeMenu": "See full menu",
+    "storyTitle": "A Kuwait favourite since 1980",
+    "storyBody": "Anwar Sarhad has served fried chicken in Kuwait since 1980. Every order is cooked fresh, for delivery to your door or pickup from your nearest branch."
   },
   "auth": {
     "signInTitle": "Sign in to your account",
@@ -92,7 +95,7 @@
     "resetTitle": "Choose a new password",
     "updatePassword": "Update password",
     "passwordUpdated": "Your password has been updated.",
-    "noAccount": "New to Sarhad?",
+    "noAccount": "New to Anwar Sarhad?",
     "haveAccount": "Already have an account?",
     "checkEmailTitle": "Check your email",
     "checkEmailBody": "We sent a confirmation link to {email}. Open it to activate your account.",
@@ -167,7 +170,7 @@
     "staff": "Staff",
     "settings": "Settings",
     "welcome": "Welcome, {name}",
-    "dashboardIntro": "This is the Sarhad back office. Orders, menu and delivery zones arrive in the next phases.",
+    "dashboardIntro": "Today's orders and sales across your Anwar Sarhad branches.",
     "branchFilter": "Branch",
     "statBranches": "Branches",
     "statActiveBranches": "Active branches",
@@ -502,7 +505,7 @@
       "gateway_unavailable": "Online payment is not available right now. Please try later.",
       "gateway_error": "The payment page could not be opened. Please try again."
     },
-    "backToApp": "Back to the Sarhad app",
+    "backToApp": "Back to the Anwar Sarhad app",
     "backToAppHint": "You can close this page. Your order in the app updates by itself."
   },
   "orderStatus": {
@@ -710,7 +713,7 @@
     "privacy": [
       [
         "Who we are",
-        "Sarhad is a restaurant in Kuwait. This policy explains what we collect when you use our website and mobile app, and why."
+        "Anwar Sarhad is a restaurant in Kuwait. This policy explains what we collect when you use our website and mobile app, and why."
       ],
       [
         "What we collect",
@@ -740,15 +743,12 @@
         "Your choices",
         "You can see your details and orders in your account, and delete your account at any time from the Account page on the website or in the app. To correct or ask about your data, call any of our branches (see the Branches page)."
       ],
-      [
-        "Changes",
-        "If we change this policy we will update the date at the top of this page."
-      ]
+      ["Changes", "If we change this policy we will update the date at the top of this page."]
     ],
     "terms": [
       [
         "About these terms",
-        "By ordering from Sarhad on this website or in our app, you agree to these terms."
+        "By ordering from Anwar Sarhad on this website or in our app, you agree to these terms."
       ],
       [
         "Orders",
@@ -778,10 +778,7 @@
         "Allergies",
         "Tell us about allergies in the notes, and call the branch if in doubt. Our kitchens handle common allergens, so we cannot promise that a dish is free of them."
       ],
-      [
-        "Law",
-        "These terms are governed by the laws of the State of Kuwait."
-      ]
+      ["Law", "These terms are governed by the laws of the State of Kuwait."]
     ]
   },
   "start": {

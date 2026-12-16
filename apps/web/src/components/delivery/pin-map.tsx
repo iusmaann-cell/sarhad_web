@@ -91,7 +91,7 @@ export function PinMap({
     const ml = mlRef.current;
     if (!ready || !map || !ml || !value) return;
     if (!markerRef.current) {
-      markerRef.current = new ml.Marker({ color: "#9f1d14", draggable: true })
+      markerRef.current = new ml.Marker({ color: "#b3121b", draggable: true })
         .setLngLat(value)
         .addTo(map);
       markerRef.current.on("dragend", () => {
@@ -110,7 +110,7 @@ export function PinMap({
       dir="ltr"
       data-testid="pin-map"
       data-ready={ready ? "true" : "false"}
-      className={`w-full overflow-hidden rounded-lg border bg-muted ${className}`}
+      className={`relative w-full overflow-hidden rounded-lg border bg-muted ${className}`}
     />
   );
 }

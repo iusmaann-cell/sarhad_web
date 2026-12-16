@@ -61,8 +61,10 @@ export function ConsoleNav({ isAdmin }: { isAdmin: boolean }) {
           </>
         );
         const cls = cn(
-          "flex items-center gap-3 rounded-md px-3 py-2 text-sm",
-          active ? "bg-primary text-primary-foreground" : "hover:bg-muted",
+          "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium",
+          active
+            ? "bg-brand-gold text-brand-maroon-deep shadow-sm"
+            : "text-brand-cream/85 hover:bg-white/10 hover:text-brand-gold-light",
           item.soon && "pointer-events-none opacity-60",
         );
         return item.soon ? (

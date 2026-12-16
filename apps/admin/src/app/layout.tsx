@@ -24,7 +24,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       dir={getDirection(locale)}
       className={`${latin.variable} ${arabic.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-muted/40">
+      <body className="min-h-full bg-background">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>

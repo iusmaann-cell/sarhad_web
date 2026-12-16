@@ -3,7 +3,7 @@
 -- Sample data so the website, app and back office can be tried end to end:
 --   * 2 branches (Kuwait City and Salmiya), open all day so test orders always work
 --   * 2 delivery zones with cities and areas; each area routes to its branch
---   * a Sarhad Chicken sample menu (6 categories, 18 dishes, add-ons)
+--   * an Anwar Sarhad sample menu (6 categories, 18 dishes, add-ons)
 --   * test accounts, 2 promo codes and the built-in test payment gateway
 -- Dishes, prices and hours are samples: replace them in the back office.
 
@@ -15,8 +15,8 @@ insert into public.branches (slug, name_en, name_ar, address_en, address_ar, pho
 values
   (
     'main',
-    'Sarhad Chicken - Kuwait City',
-    'سرحد تشيكن - مدينة الكويت',
+    'Anwar Sarhad - Kuwait City',
+    'أنوار سرحد - مدينة الكويت',
     'Fahad Al-Salem Street, Qibla, Kuwait City',
     'شارع فهد السالم، القبلة، مدينة الكويت',
     '+965 2200 0001',
@@ -28,8 +28,8 @@ values
   ),
   (
     'salmiya',
-    'Sarhad Chicken - Salmiya',
-    'سرحد تشيكن - السالمية',
+    'Anwar Sarhad - Salmiya',
+    'أنوار سرحد - السالمية',
     'Salem Al-Mubarak Street, Salmiya',
     'شارع سالم المبارك، السالمية',
     '+965 2200 0002',
@@ -41,7 +41,7 @@ values
   );
 
 insert into public.settings (key, value, is_public) values
-  ('restaurant.name', '{"en":"Sarhad Chicken","ar":"سرحد تشيكن"}', true),
+  ('restaurant.name', '{"en":"Anwar Sarhad","ar":"أنوار سرحد"}', true),
   ('restaurant.currency', '"KWD"', true),
   ('restaurant.default_locale', '"ar"', true),
   ('restaurant.country', '"KW"', true),

@@ -68,7 +68,7 @@ export function DeliveryChecker({ zones }: { zones: PublicZone[] }) {
       const ml = mlRef.current;
       if (map && ml) {
         if (!markerRef.current) {
-          markerRef.current = new ml.Marker({ color: "#9f1d14", draggable: true })
+          markerRef.current = new ml.Marker({ color: "#b3121b", draggable: true })
             .setLngLat(p)
             .addTo(map);
           markerRef.current.on("dragend", () => {
@@ -186,10 +186,10 @@ export function DeliveryChecker({ zones }: { zones: PublicZone[] }) {
           dir="ltr"
           data-testid="delivery-map"
           data-ready={ready ? "true" : "false"}
-          className="h-[420px] w-full overflow-hidden rounded-xl border bg-muted lg:h-[520px]"
+          className="relative h-[420px] w-full overflow-hidden rounded-xl border bg-muted lg:h-[520px]"
         />
         {locationError ? <p className="text-sm text-destructive">{t("locationDenied")}</p> : null}
-        {fallback ? <p className="text-sm text-brand-amber">{t("mapFallback")}</p> : null}
+        {fallback ? <p className="text-sm text-brand-red">{t("mapFallback")}</p> : null}
       </div>
 
       <div aria-live="polite" data-testid="delivery-result">
@@ -250,7 +250,7 @@ export function DeliveryChecker({ zones }: { zones: PublicZone[] }) {
             </CardContent>
           </Card>
         ) : result.status === "done" ? (
-          <Card className="border-brand-amber/50">
+          <Card className="border-brand-red/50">
             <CardContent className="grid gap-3 pt-6">
               <p className="text-lg font-bold">{t("no")}</p>
               <p className="text-sm text-muted-foreground">{t("noBody")}</p>
