@@ -1,7 +1,7 @@
 "use client";
 
-import { cartSubtotal, formatPrice } from "@sarhad/core";
-import type { Locale } from "@sarhad/i18n";
+import { amountToMinimum, cartSubtotal, formatPrice } from "@sarhad/core";
+import { localized, type Locale } from "@sarhad/i18n";
 import { Alert } from "@sarhad/ui";
 import { Trash2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -17,9 +17,10 @@ import { useFreshCart } from "./use-fresh-cart";
 export function CartView() {
   const t = useTranslations("cart");
   const tco = useTranslations("checkout");
+  const tst = useTranslations("start");
   const locale = useLocale() as Locale;
   const { setQuantity } = useCart();
-  const { start } = useOrderStart();
+  const { start, branchOpen, openChooser } = useOrderStart();
   const { cart, ready, removed, checked } = useFreshCart();
 
   if (!ready || !checked) {
@@ -41,6 +42,17 @@ export function CartView() {
   }
 
   const subtotal = cartSubtotal(cart);
+  const shortBy =
+    start?.type === "delivery" ? amountToMinimum(subtotal, start.area.min_order_fils) : 0;
+  const branchName = start
+    ? start.type === "delivery"
+      ? locale === "ar"
+        ? start.area.branch_name_ar
+        : start.area.branch_name_en
+      : localized(start.branch, "name", locale)
+    : "";
+  // Checkout opens only when the order could actually be placed.
+  const blocked = !start ? "choose" : !branchOpen ? "closed" : shortBy > 0 ? "minimum" : null;
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_340px] lg:items-start">
       <div className="grid gap-3">
@@ -113,12 +125,42 @@ export function CartView() {
           </span>
         </div>
         <p className="text-xs text-muted-foreground">{t("pricesUpdated")}</p>
-        <Link
-          href="/checkout"
-          className="btn-brand inline-flex h-14 items-center justify-center text-base"
-        >
-          {t("checkout")}
-        </Link>
+        {blocked === "minimum" ? (
+          <p className="text-sm font-semibold text-destructive" role="status">
+            {tco("minOrderLeft", { amount: formatPrice(shortBy, locale) })}
+          </p>
+        ) : blocked === "closed" ? (
+          <p className="text-sm font-semibold text-destructive" role="status">
+            {t("branchNotTaking", { branch: branchName })}
+          </p>
+        ) : null}
+        {blocked === "choose" ? (
+          <button
+            type="button"
+            onClick={openChooser}
+            className="btn-brand inline-flex h-14 items-center justify-center text-base"
+          >
+            {tst("chooseHow")}
+          </button>
+        ) : blocked ? (
+          <button
+            type="button"
+            disabled
+            aria-disabled
+            data-testid="cart-checkout"
+            className="btn-brand inline-flex h-14 cursor-not-allowed items-center justify-center text-base opacity-40"
+          >
+            {t("checkout")}
+          </button>
+        ) : (
+          <Link
+            href="/checkout"
+            data-testid="cart-checkout"
+            className="btn-brand inline-flex h-14 items-center justify-center text-base"
+          >
+            {t("checkout")}
+          </Link>
+        )}
       </div>
     </div>
   );

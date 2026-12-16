@@ -54,6 +54,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/orders">)
         branchId={branch.id}
         baseTitle={`${t("title")} | ${ta("title")}`}
         initial={initial}
+        branches={branches.map(({ id, name_en, name_ar }) => ({ id, name_en, name_ar }))}
       />
     </div>
   );

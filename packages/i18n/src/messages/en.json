@@ -385,7 +385,8 @@
     "pricesUpdated": "Prices are checked again when you place the order.",
     "items": "{count, plural, one {1 item} other {# items}}",
     "deliveryAtCheckout": "Delivery fee",
-    "addMore": "Add more items"
+    "addMore": "Add more items",
+    "branchNotTaking": "{branch} isn't taking orders right now. Please try again later or choose another branch."
   },
   "checkout": {
     "title": "Checkout",
@@ -603,7 +604,10 @@
     "awaitingPayment": "Waiting for online payment",
     "paymentTimeout": "Not paid in time (cancelled automatically)",
     "discount": "Discount",
-    "refundHint": "This order was paid online and then cancelled. Refund the customer from your payment gateway's dashboard."
+    "refundHint": "This order was paid online and then cancelled. Refund the customer from your payment gateway's dashboard.",
+    "tapForSound": "Tap here to allow sound",
+    "newOrdersAt": "{count, plural, one {# new order} other {# new orders}} waiting at {branch}",
+    "printReceipt": "Print receipt"
   },
   "payTest": {
     "title": "Test payment",
@@ -816,6 +820,16 @@
     "pickupFrom": "Pickup from {branch}",
     "routedHint": "Sent to the branch that covers your area",
     "change": "Change",
-    "chooseHow": "Delivery or pickup?"
+    "chooseHow": "Delivery or pickup?",
+    "lostChoice": "Your last choice isn't taking orders right now. Please choose another area or branch."
+  },
+  "receipt": {
+    "title": "Receipt",
+    "orderNo": "Order #{number}",
+    "thanks": "Thank you for ordering from Anwar Sarhad",
+    "print": "Print",
+    "close": "Close",
+    "payment": "Payment",
+    "cash": "Cash"
   }
 }

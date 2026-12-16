@@ -30,7 +30,10 @@ export type OrderDetail = Omit<Tables<"orders">, "address"> & {
   address: OrderAddress | null;
   items: OrderLine[];
   events: Pick<Tables<"order_events">, "id" | "status" | "note" | "created_at">[];
-  branch: Pick<Tables<"branches">, "id" | "name_en" | "name_ar"> | null;
+  branch: Pick<
+    Tables<"branches">,
+    "id" | "name_en" | "name_ar" | "phone" | "address_en" | "address_ar"
+  > | null;
 };
 
 export type BranchOption = Pick<
@@ -81,7 +84,7 @@ export async function getOrderDetail(id: string): Promise<OrderDetail | null> {
   const { data } = await supabase
     .from("orders")
     .select(
-      `*, items:order_items(${ITEM_FIELDS}), events:order_events(id, status, note, created_at), branch:branches(id, name_en, name_ar)`,
+      `*, items:order_items(${ITEM_FIELDS}), events:order_events(id, status, note, created_at), branch:branches(id, name_en, name_ar, phone, address_en, address_ar)`,
     )
     .eq("id", id)
     .maybeSingle();

@@ -30,11 +30,21 @@ type Props = {
   areas: DeliveryAreaOption[];
   branches: StartBranch[];
   current: OrderStart | null;
+  /** The saved choice stopped working: say why before asking again. */
+  lost?: boolean;
   onChoose: (start: OrderStart) => void;
 };
 
 /** "Delivery or pickup?" chooser, shown on the first visit and from every "Change" link. */
-export function OrderStartDialog({ open, onClose, areas, branches, current, onChoose }: Props) {
+export function OrderStartDialog({
+  open,
+  onClose,
+  areas,
+  branches,
+  current,
+  lost = false,
+  onChoose,
+}: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const [step, setStep] = useState<Step>("type");
 
@@ -68,7 +78,7 @@ export function OrderStartDialog({ open, onClose, areas, branches, current, onCh
         />
         {open ? (
           step === "type" ? (
-            <TypeStep onPick={setStep} onClose={onClose} />
+            <TypeStep onPick={setStep} onClose={onClose} lost={lost} />
           ) : step === "delivery" ? (
             <DeliveryStep
               areas={areas}
@@ -130,7 +140,15 @@ function StepHeader({
   );
 }
 
-function TypeStep({ onPick, onClose }: { onPick: (s: Step) => void; onClose: () => void }) {
+function TypeStep({
+  onPick,
+  onClose,
+  lost,
+}: {
+  onPick: (s: Step) => void;
+  onClose: () => void;
+  lost: boolean;
+}) {
   const t = useTranslations("start");
   const tc = useTranslations("common");
   const choice = (value: Step, Icon: typeof Bike, title: string, hint: string) => (
@@ -172,6 +190,14 @@ function TypeStep({ onPick, onClose }: { onPick: (s: Step) => void; onClose: () 
       <h2 id="start-title" className="text-center text-2xl font-extrabold">
         {t("title")}
       </h2>
+      {lost ? (
+        <p
+          role="status"
+          className="rounded-2xl border border-brand-red/30 bg-brand-red/5 p-3 text-center text-sm font-semibold text-brand-red"
+        >
+          {t("lostChoice")}
+        </p>
+      ) : null}
       <div className="grid gap-3">
         {choice("delivery", Bike, t("delivery"), t("deliveryHint"))}
         {choice("pickup", Store, t("pickup"), t("pickupHint"))}

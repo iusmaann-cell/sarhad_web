@@ -85,7 +85,8 @@ export function CheckoutForm({
   const locale = useLocale() as Locale;
   const router = useRouter();
   const { clear } = useCart();
-  const { start } = useOrderStart();
+  const ts = useTranslations("start");
+  const { start, lost } = useOrderStart();
   const { cart, ready, checked, removed } = useFreshCart();
   const branch = branches.find((b) => b.id === cart.branchId) ?? null;
   // The visitor's delivery area (or pickup branch) was chosen up front.
@@ -152,7 +153,9 @@ export function CheckoutForm({
     return (
       <div className="grid justify-items-start gap-4 rounded-[1.25rem] border border-border bg-card p-6">
         <OrderStartCard />
-        <p className="text-muted-foreground">{t("chooseFirst")}</p>
+        <p className={lost ? "font-semibold text-destructive" : "text-muted-foreground"}>
+          {lost ? ts("lostChoice") : t("chooseFirst")}
+        </p>
       </div>
     );
   }

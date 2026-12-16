@@ -50,3 +50,23 @@ export async function setAcceptingOrders(
   revalidatePath("/branches");
   return { ok: true, accepting: data ?? accepting };
 }
+
+/**
+ * Orders waiting to be accepted in every branch this staff member can see
+ * (RLS decides). Polled by the new-order alert on every back office page.
+ */
+export async function pendingAlerts(): Promise<
+  { id: string; order_number: number; branch_id: string; created_at: string }[]
+> {
+  await requireStaff();
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("orders")
+    .select("id, order_number, branch_id, created_at")
+    .eq("status", "pending")
+    // Online orders reach the kitchen only once paid.
+    .or("payment_method.eq.cash,payment_status.eq.paid")
+    .order("created_at")
+    .limit(50);
+  return data ?? [];
+}

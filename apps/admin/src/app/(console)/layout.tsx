@@ -5,14 +5,17 @@ import { getTranslations } from "next-intl/server";
 import { signOut } from "@/app/actions";
 import { ConsoleNav } from "@/components/console-nav";
 import { LocaleToggle } from "@/components/locale-toggle";
+import { NewOrderAlerts } from "@/components/orders/new-order-alerts";
+import { staffBranches } from "@/lib/orders";
 import { requireStaff } from "@/lib/staff";
 
 export default async function ConsoleLayout({ children }: LayoutProps<"/">) {
   const staff = await requireStaff();
-  const [t, tc, tn] = await Promise.all([
+  const [t, tc, tn, branches] = await Promise.all([
     getTranslations("admin"),
     getTranslations("common"),
     getTranslations("nav"),
+    staffBranches(staff),
   ]);
 
   return (
@@ -54,6 +57,9 @@ export default async function ConsoleLayout({ children }: LayoutProps<"/">) {
         </div>
       </aside>
       <main className="min-w-0 flex-1 p-4 md:p-8 print:p-0">{children}</main>
+      <NewOrderAlerts
+        branches={branches.map(({ id, name_en, name_ar }) => ({ id, name_en, name_ar }))}
+      />
     </div>
   );
 }
