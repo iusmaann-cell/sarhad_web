@@ -95,6 +95,8 @@ export default function CheckoutScreen() {
     supabase
       .from("customer_addresses")
       .select("*")
+      // The app delivers by map pin: website addresses saved without one are left out.
+      .not("latitude", "is", null)
       .order("created_at", { ascending: false })
       .limit(10)
       .then(({ data }) => {
@@ -110,7 +112,10 @@ export default function CheckoutScreen() {
         ? "delivery"
         : type;
   const savedAddress = saved.find((a) => a.id === savedId) ?? null;
-  const pin = savedAddress ? { lat: savedAddress.latitude, lng: savedAddress.longitude } : point;
+  const pin =
+    savedAddress && savedAddress.latitude != null && savedAddress.longitude != null
+      ? { lat: savedAddress.latitude, lng: savedAddress.longitude }
+      : point;
 
   // Delivery area for the pin.
   const pinKey = pin ? `${pin.lat},${pin.lng}` : "";
