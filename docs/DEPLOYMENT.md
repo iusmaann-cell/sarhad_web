@@ -62,11 +62,13 @@ Turn on **Wait for CI** in each service's settings so a push to `main` only goes
 
 ### Database workflow
 
-`.github/workflows/database.yml` applies new migrations and the Supabase sign-in settings (site address, redirects, guest sign-ins, password rules, email templates and the Resend sender) on each push to `main`. It stays off until the `SITE_DOMAIN` variable exists. One-time setup in GitHub **Settings > Secrets and variables > Actions**:
+`.github/workflows/database.yml` applies new migrations and the Supabase sign-in settings (site address, redirects, guest sign-ins, password rules, email templates and the Resend sender) on each push to `main`. It stays off until the `SITE_URL` variable exists. One-time setup in GitHub **Settings > Secrets and variables > Actions**:
 
 | Name                    | Kind     | Where to find it                                                                                 |
 | ----------------------- | -------- | ------------------------------------------------------------------------------------------------ |
-| `SITE_DOMAIN`           | variable | the domain without `https://`, e.g. `example.com`                                                |
+| `SITE_URL`              | variable | website address, e.g. `https://example.com`                                                      |
+| `ADMIN_URL`             | variable | back office address, e.g. `https://admin.example.com`                                            |
+| `EMAIL_FROM`            | variable | optional, with `RESEND_API_KEY`: sender such as `no-reply@example.com`                           |
 | `SUPABASE_PROJECT_REF`  | variable | Supabase project settings > General > Project ID                                                 |
 | `SUPABASE_ACCESS_TOKEN` | secret   | supabase.com > Account > Access tokens > Generate new token                                      |
 | `SUPABASE_DB_PASSWORD`  | secret   | the database password chosen when the project was created                                        |

@@ -3,17 +3,29 @@
 // password rules, the bilingual email templates and, when a Resend key is
 // given, the email sender. Run by .github/workflows/database.yml.
 //
-// Env: SUPABASE_ACCESS_TOKEN, SUPABASE_PROJECT_REF, SITE_DOMAIN,
-//      optional RESEND_API_KEY.
+// Env: SUPABASE_ACCESS_TOKEN, SUPABASE_PROJECT_REF, SITE_URL, ADMIN_URL,
+//      optional RESEND_API_KEY and EMAIL_FROM (e.g. no-reply@example.com).
 import { readFileSync } from "node:fs";
 
-const { SUPABASE_ACCESS_TOKEN, SUPABASE_PROJECT_REF, SITE_DOMAIN, RESEND_API_KEY } = process.env;
-for (const [k, v] of Object.entries({ SUPABASE_ACCESS_TOKEN, SUPABASE_PROJECT_REF, SITE_DOMAIN })) {
+const {
+  SUPABASE_ACCESS_TOKEN,
+  SUPABASE_PROJECT_REF,
+  SITE_URL,
+  ADMIN_URL,
+  RESEND_API_KEY,
+  EMAIL_FROM,
+} = process.env;
+for (const [k, v] of Object.entries({
+  SUPABASE_ACCESS_TOKEN,
+  SUPABASE_PROJECT_REF,
+  SITE_URL,
+  ADMIN_URL,
+})) {
   if (!v) throw new Error(`${k} is not set`);
 }
 
-const site = `https://${SITE_DOMAIN}`;
-const admin = `https://admin.${SITE_DOMAIN}`;
+const site = SITE_URL.replace(/\/$/, "");
+const admin = ADMIN_URL.replace(/\/$/, "");
 const template = (name) =>
   readFileSync(new URL(`../supabase/templates/${name}.html`, import.meta.url), "utf8");
 
@@ -32,13 +44,13 @@ const body = {
   mailer_templates_recovery_content: template("recovery"),
 };
 
-if (RESEND_API_KEY) {
+if (RESEND_API_KEY && EMAIL_FROM) {
   Object.assign(body, {
     smtp_host: "smtp.resend.com",
     smtp_port: "465",
     smtp_user: "resend",
     smtp_pass: RESEND_API_KEY,
-    smtp_admin_email: `no-reply@${SITE_DOMAIN}`,
+    smtp_admin_email: EMAIL_FROM,
     smtp_sender_name: "Anwar Sarhad",
     rate_limit_email_sent: 100,
   });
@@ -57,5 +69,5 @@ const res = await fetch(
 );
 if (!res.ok) throw new Error(`Supabase auth config failed: ${res.status} ${await res.text()}`);
 console.log(
-  `Auth settings applied (site ${site}, email sender: ${RESEND_API_KEY ? "Resend" : "Supabase default"}).`,
+  `Auth settings applied (site ${site}, email sender: ${RESEND_API_KEY && EMAIL_FROM ? "Resend" : "Supabase default"}).`,
 );
