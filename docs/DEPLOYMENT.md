@@ -41,11 +41,40 @@ Both are Next.js apps. Each is one Node server, so any host that runs Node 22 or
 | Option                                                   | Good for                                      | Notes                                                                                    |
 | -------------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | A small VPS (Hetzner, DigitalOcean, Contabo) with Docker | Lowest monthly cost, both apps on one machine | You keep the machine updated. Put Caddy or Nginx in front for HTTPS.                     |
-| Railway or Render                                        | Little setup, deploy from GitHub              | Pay per use; both apps as two services from the same `Dockerfile`.                       |
+| Railway **(chosen)** or Render                           | Little setup, deploy from GitHub              | Pay per use; both apps as two services from the same `Dockerfile`. See _Railway_ below.  |
 | Vercel                                                   | Easiest for Next.js                           | The free Hobby plan is for non-commercial use only, so a restaurant needs the paid plan. |
 | Cloudflare (OpenNext)                                    | Cheap at scale                                | Needs an extra adapter; not set up in this repo.                                         |
 
 Check current prices before choosing; they change often.
+
+### Railway (the live setup)
+
+The website and back office run as two Railway services built from the repository's `Dockerfile`, each deploying itself on every push to `main`:
+
+| Service       | Variables (Railway passes them to the Docker build)                                                                                                                        | Custom domains         |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| `website`     | `APP=web`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SITE_URL=https://DOMAIN`, `SUPABASE_SECRET_KEY` (only for online payments)     | `DOMAIN`, `www.DOMAIN` |
+| `back-office` | `APP=admin`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SITE_URL=https://admin.DOMAIN`, `NEXT_PUBLIC_ADMIN_URL=https://admin.DOMAIN` | `admin.DOMAIN`         |
+
+Both use health check path `/api/health`. `www.DOMAIN` redirects to `DOMAIN` in the website itself. Railway shows a CNAME (and a TXT check) record for each custom domain; add them at the domain's DNS. With Cloudflare DNS, set those records to **DNS only** (grey cloud) so Railway can issue the certificate; Cloudflare flattens the CNAME on the bare domain automatically.
+
+Turn on **Wait for CI** in each service's settings so a push to `main` only goes live after the CI checks pass.
+
+### Database workflow
+
+`.github/workflows/database.yml` applies new migrations and the Supabase sign-in settings (site address, redirects, guest sign-ins, password rules, email templates and the Resend sender) on each push to `main`. It stays off until the `SITE_URL` variable exists. One-time setup in GitHub **Settings > Secrets and variables > Actions**:
+
+| Name                    | Kind     | Where to find it                                                                                 |
+| ----------------------- | -------- | ------------------------------------------------------------------------------------------------ |
+| `SITE_URL`              | variable | website address, e.g. `https://example.com`                                                      |
+| `ADMIN_URL`             | variable | back office address, e.g. `https://admin.example.com`                                            |
+| `EMAIL_FROM`            | variable | optional, with `RESEND_API_KEY`: sender such as `no-reply@example.com`                           |
+| `SUPABASE_PROJECT_REF`  | variable | Supabase project settings > General > Project ID                                                 |
+| `SUPABASE_ACCESS_TOKEN` | secret   | supabase.com > Account > Access tokens > Generate new token                                      |
+| `SUPABASE_DB_PASSWORD`  | secret   | the database password chosen when the project was created                                        |
+| `RESEND_API_KEY`        | secret   | optional: resend.com > API keys, after verifying the domain in Resend (sender `no-reply@DOMAIN`) |
+
+Run **Actions > Database > Run workflow** once before the first deploy of the apps.
 
 ### Environment variables
 

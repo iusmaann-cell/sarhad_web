@@ -11,6 +11,16 @@ const handleI18n = createIntlMiddleware(routing);
 const PROTECTED = ["/account", "/orders"];
 
 export async function proxy(request: NextRequest) {
+  // www.example.com -> example.com, so sign-in cookies and links use one address.
+  const host = request.headers.get("host") ?? "";
+  if (host.startsWith("www.")) {
+    const url = request.nextUrl.clone();
+    url.host = host.slice(4);
+    url.port = "";
+    url.protocol = "https:";
+    return NextResponse.redirect(url, 301);
+  }
+
   const response = handleI18n(request);
 
   // Redirects from next-intl (e.g. adding a locale) need no session work.
