@@ -38,10 +38,6 @@ const body = {
   external_anonymous_users_enabled: true,
   password_min_length: 8,
   password_required_characters: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ:0123456789",
-  mailer_subjects_confirmation: "Confirm your Anwar Sarhad account | تأكيد حسابك",
-  mailer_templates_confirmation_content: template("confirmation"),
-  mailer_subjects_recovery: "Reset your Anwar Sarhad password | إعادة تعيين كلمة المرور",
-  mailer_templates_recovery_content: template("recovery"),
 };
 
 if (RESEND_API_KEY && EMAIL_FROM) {
@@ -53,6 +49,11 @@ if (RESEND_API_KEY && EMAIL_FROM) {
     smtp_admin_email: EMAIL_FROM,
     smtp_sender_name: "Anwar Sarhad",
     rate_limit_email_sent: 100,
+    // Supabase only accepts custom templates together with a custom sender.
+    mailer_subjects_confirmation: "Confirm your Anwar Sarhad account | تأكيد حسابك",
+    mailer_templates_confirmation_content: template("confirmation"),
+    mailer_subjects_recovery: "Reset your Anwar Sarhad password | إعادة تعيين كلمة المرور",
+    mailer_templates_recovery_content: template("recovery"),
   });
 }
 
