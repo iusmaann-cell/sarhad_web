@@ -1,7 +1,7 @@
 // Applies Sarhad's sign-in settings to a hosted Supabase project through the
 // Management API: site address, allowed redirects, guest (anonymous) sign-ins,
 // password rules, the bilingual email templates and, when a Resend key is
-// given, the email sender. Run by .github/workflows/deploy.yml.
+// given, the email sender. Run by .github/workflows/database.yml.
 //
 // Env: SUPABASE_ACCESS_TOKEN, SUPABASE_PROJECT_REF, SITE_DOMAIN,
 //      optional RESEND_API_KEY.

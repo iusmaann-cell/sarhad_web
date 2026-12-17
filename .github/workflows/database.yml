@@ -1,0 +1,46 @@
+name: Database
+
+# Keeps the live Supabase project in step with main: applies new migrations and
+# the sign-in settings (site address, redirects, guest sign-ins, password rules,
+# email templates, Resend sender). The website and back office themselves are
+# deployed by Railway from main. Runs on every push to main once the SITE_DOMAIN
+# variable exists, or by hand from the Actions tab. Setup: docs/DEPLOYMENT.md.
+#
+# Repository variables: SITE_DOMAIN, SUPABASE_PROJECT_REF
+# Repository secrets:   SUPABASE_ACCESS_TOKEN, SUPABASE_DB_PASSWORD,
+#                       RESEND_API_KEY (optional, email sender)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: database
+  cancel-in-progress: false
+
+jobs:
+  database:
+    name: Database and sign-in settings
+    if: vars.SITE_DOMAIN != ''
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+      SITE_DOMAIN: ${{ vars.SITE_DOMAIN }}
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Apply database migrations (never the test seed)
+        run: |
+          supabase link --project-ref "$SUPABASE_PROJECT_REF" --password "$SUPABASE_DB_PASSWORD"
+          supabase db push --password "$SUPABASE_DB_PASSWORD"
+      - name: Apply sign-in settings and email templates
+        run: node scripts/configure-supabase-auth.mjs

@@ -41,33 +41,38 @@ Both are Next.js apps. Each is one Node server, so any host that runs Node 22 or
 | Option                                                   | Good for                                      | Notes                                                                                    |
 | -------------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | A small VPS (Hetzner, DigitalOcean, Contabo) with Docker | Lowest monthly cost, both apps on one machine | You keep the machine updated. Put Caddy or Nginx in front for HTTPS.                     |
-| Railway or Render                                        | Little setup, deploy from GitHub              | Pay per use; both apps as two services from the same `Dockerfile`.                       |
+| Railway **(chosen)** or Render                           | Little setup, deploy from GitHub              | Pay per use; both apps as two services from the same `Dockerfile`. See _Railway_ below.  |
 | Vercel                                                   | Easiest for Next.js                           | The free Hobby plan is for non-commercial use only, so a restaurant needs the paid plan. |
-| Cloudflare Workers (OpenNext) **(set up, recommended)**  | Free plan allows a business site              | Set up in this repo: see _Cloudflare_ below. Each app is about 2.6 MB of the free 3 MB.  |
+| Cloudflare (OpenNext)                                    | Cheap at scale                                | Needs an extra adapter; not set up in this repo.                                         |
 
 Check current prices before choosing; they change often.
 
-### Cloudflare (set up in this repo)
+### Railway (the live setup)
 
-`.github/workflows/deploy.yml` does everything on each push to `main`: database migrations, Supabase sign-in settings (site address, redirects, guest sign-ins, password rules, email templates and the Resend sender), then builds both apps with `@opennextjs/cloudflare` and deploys them as two Workers on `DOMAIN`, `www.DOMAIN` (redirects to `DOMAIN`) and `admin.DOMAIN`. It stays off until the `SITE_DOMAIN` variable exists.
+The website and back office run as two Railway services built from the repository's `Dockerfile`, each deploying itself on every push to `main`:
 
-One-time setup (GitHub repository **Settings > Secrets and variables > Actions**):
+| Service       | Variables (Railway passes them to the Docker build)                                                                                                                        | Custom domains         |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| `website`     | `APP=web`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SITE_URL=https://DOMAIN`, `SUPABASE_SECRET_KEY` (only for online payments)     | `DOMAIN`, `www.DOMAIN` |
+| `back-office` | `APP=admin`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SITE_URL=https://admin.DOMAIN`, `NEXT_PUBLIC_ADMIN_URL=https://admin.DOMAIN` | `admin.DOMAIN`         |
 
-| Name                       | Kind     | Where to find it                                                                                     |
-| -------------------------- | -------- | ---------------------------------------------------------------------------------------------------- |
-| `SITE_DOMAIN`              | variable | the domain without `https://`, e.g. `example.com` (domain must be on the same Cloudflare account)    |
-| `SUPABASE_PROJECT_REF`     | variable | Supabase project settings > General > Project ID                                                     |
-| `SUPABASE_PUBLISHABLE_KEY` | variable | Supabase project settings > API keys > publishable key                                               |
-| `CLOUDFLARE_ACCOUNT_ID`    | secret   | Cloudflare dashboard > Account home > ⋯ next to the account > Copy account ID                        |
-| `CLOUDFLARE_API_TOKEN`     | secret   | Cloudflare > My profile > API tokens > Create token > template _Edit Cloudflare Workers_ (all zones) |
-| `SUPABASE_ACCESS_TOKEN`    | secret   | supabase.com > Account > Access tokens > Generate new token                                          |
-| `SUPABASE_DB_PASSWORD`     | secret   | the database password chosen when the project was created                                            |
-| `RESEND_API_KEY`           | secret   | optional: resend.com > API keys, after verifying the domain in Resend (sender `no-reply@DOMAIN`)     |
-| `SUPABASE_SECRET_KEY`      | secret   | optional, only for online payments: Supabase > API keys > secret key                                 |
+Both use health check path `/api/health`. `www.DOMAIN` redirects to `DOMAIN` in the website itself. Railway shows a CNAME (and a TXT check) record for each custom domain; add them at the domain's DNS. With Cloudflare DNS, set those records to **DNS only** (grey cloud) so Railway can issue the certificate; Cloudflare flattens the CNAME on the bare domain automatically.
 
-Then run **Actions > Deploy > Run workflow** once. To try a build on your own machine: `pnpm --filter @sarhad/web cf:preview`.
+Turn on **Wait for CI** in each service's settings so a push to `main` only goes live after the CI checks pass.
 
-Limits of the free Workers plan: 100,000 requests a day, 10 ms of CPU per request and 3 MB per Worker (compressed). If pages start failing with error 1102 (CPU limit) or a later change pushes an app past 3 MB, move to Workers Paid (USD 5 a month, 10 MB and far higher CPU limits); nothing in the code changes.
+### Database workflow
+
+`.github/workflows/database.yml` applies new migrations and the Supabase sign-in settings (site address, redirects, guest sign-ins, password rules, email templates and the Resend sender) on each push to `main`. It stays off until the `SITE_DOMAIN` variable exists. One-time setup in GitHub **Settings > Secrets and variables > Actions**:
+
+| Name                    | Kind     | Where to find it                                                                                 |
+| ----------------------- | -------- | ------------------------------------------------------------------------------------------------ |
+| `SITE_DOMAIN`           | variable | the domain without `https://`, e.g. `example.com`                                                |
+| `SUPABASE_PROJECT_REF`  | variable | Supabase project settings > General > Project ID                                                 |
+| `SUPABASE_ACCESS_TOKEN` | secret   | supabase.com > Account > Access tokens > Generate new token                                      |
+| `SUPABASE_DB_PASSWORD`  | secret   | the database password chosen when the project was created                                        |
+| `RESEND_API_KEY`        | secret   | optional: resend.com > API keys, after verifying the domain in Resend (sender `no-reply@DOMAIN`) |
+
+Run **Actions > Database > Run workflow** once before the first deploy of the apps.
 
 ### Environment variables
 
