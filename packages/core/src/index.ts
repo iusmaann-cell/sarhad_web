@@ -20,3 +20,4 @@ export * from "./zones";
 export * from "./orders";
 export * from "./promotions";
 export * from "./gateways";
+export * from "./pos";

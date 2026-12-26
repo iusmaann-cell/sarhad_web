@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Card, CardContent, Checkbox, Field, Input, Textarea } from "@sarhad/ui";
+import { Alert, Button, Card, CardContent, Checkbox, Field, Input, Textarea } from "@sarhad/ui";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
@@ -19,7 +19,16 @@ export type CategoryValues = {
   isActive: boolean;
 };
 
-export function CategoryForm({ id, initial }: { id: string | null; initial: CategoryValues }) {
+export function CategoryForm({
+  id,
+  initial,
+  fromPos = false,
+}: {
+  id: string | null;
+  initial: CategoryValues;
+  /** Sent by the POS: only the description is edited here. */
+  fromPos?: boolean;
+}) {
   const t = useTranslations("admin");
   const tc = useTranslations("common");
   const router = useRouter();
@@ -52,13 +61,26 @@ export function CategoryForm({ id, initial }: { id: string | null; initial: Cate
   return (
     <form onSubmit={submit} className="grid gap-6" noValidate>
       <FormAlert result={result} />
+      {fromPos ? <Alert>{t("fromPosHint")}</Alert> : null}
       <Card>
         <CardContent className="grid gap-4 pt-6 md:grid-cols-2">
           <Field id="c-nameEn" label={t("nameEn")} error={err("nameEn")}>
-            <Input id="c-nameEn" dir="ltr" value={v.nameEn} onChange={set("nameEn")} />
+            <Input
+              id="c-nameEn"
+              disabled={fromPos}
+              dir="ltr"
+              value={v.nameEn}
+              onChange={set("nameEn")}
+            />
           </Field>
           <Field id="c-nameAr" label={t("nameAr")} error={err("nameAr")}>
-            <Input id="c-nameAr" dir="rtl" value={v.nameAr} onChange={set("nameAr")} />
+            <Input
+              id="c-nameAr"
+              disabled={fromPos}
+              dir="rtl"
+              value={v.nameAr}
+              onChange={set("nameAr")}
+            />
           </Field>
           <Field id="c-descriptionEn" label={t("descriptionEn")}>
             <Textarea
@@ -79,6 +101,7 @@ export function CategoryForm({ id, initial }: { id: string | null; initial: Cate
           <Field id="c-sortOrder" label={t("sortOrder")} error={err("sortOrder")}>
             <Input
               id="c-sortOrder"
+              disabled={fromPos}
               type="number"
               min={0}
               dir="ltr"
@@ -89,6 +112,7 @@ export function CategoryForm({ id, initial }: { id: string | null; initial: Cate
           <div className="flex items-end pb-2">
             <Checkbox
               label={t("isActive")}
+              disabled={fromPos}
               checked={v.isActive}
               onChange={(e) => setV((p) => ({ ...p, isActive: e.target.checked }))}
             />
@@ -102,7 +126,7 @@ export function CategoryForm({ id, initial }: { id: string | null; initial: Cate
         <Button type="button" variant="outline" onClick={() => router.push("/menu")}>
           {tc("back")}
         </Button>
-        {id ? (
+        {id && !fromPos ? (
           <Button
             type="button"
             variant="destructive"

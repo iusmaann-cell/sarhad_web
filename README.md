@@ -93,6 +93,16 @@ Going live with a gateway: sign a merchant agreement with MyFatoorah or Tap, pas
 - **App stores**: version 1.0.0, EAS build profiles (`apps/mobile/eas.json`), export-compliance flag, and the store listing text and privacy answers in [docs/STORE.md](docs/STORE.md).
 - **Tests**: 10 more database tests for account deletion.
 
+## Till (POS) connection
+
+The restaurant's POS (separate repository and server) can receive the orders of this website, the app included.
+
+- **Settings > Till (POS)** in the back office makes a connection code. The owner pastes it in the POS back office under Settings > Website and picks which POS branch gets the orders of each branch here.
+- The POS server then calls the `pos_*` database functions every few seconds: `pos_pull_orders`, `pos_update_order`, `pos_sync_menu`, `pos_list_branches`, `pos_link_branches`. Each call carries the connection key; only its hash is stored here. Nobody else can use them.
+- A linked branch sells only what the POS sends. Names, prices, photos, choices and sold out come from the POS (own delivery price for delivery, takeaway price for pickup) and are locked here. Descriptions, calories, "popular", hours, delivery areas, promo codes and pausing a branch stay here.
+- Orders show in this back office as always, with the till's number once it has one. Staff can still accept here as a backup.
+- Without a connection nothing changes: the website works on its own.
+
 ## Run it locally
 
 Not a developer? Follow the step-by-step guide in [docs/LOCAL_TESTING.md](docs/LOCAL_TESTING.md): it covers installing the tools, the sample data, and placing a test order end to end.

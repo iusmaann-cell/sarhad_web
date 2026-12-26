@@ -41,7 +41,7 @@ export default async function HomePage({ params, searchParams }: PageProps<"/[lo
     })),
   };
   const menuBranchId = orderStartBranchId(start) ?? branches[0]?.id;
-  const menu = menuBranchId ? await getBranchMenu(menuBranchId) : [];
+  const menu = menuBranchId ? await getBranchMenu(menuBranchId, start?.type) : [];
   const all = menu.flatMap((c) => c.items).filter((i) => i.is_available);
   const featured = (all.some((i) => i.is_featured) ? all.filter((i) => i.is_featured) : all).slice(
     0,

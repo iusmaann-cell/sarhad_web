@@ -20,7 +20,7 @@ export default async function AvailabilityPage({ searchParams }: PageProps<"/men
   // RLS limits this to branches the staff member works in.
   const { data: branches } = await supabase
     .from("branches")
-    .select("id, name_en, name_ar")
+    .select("id, name_en, name_ar, pos_branch_name")
     .order("sort_order");
   const list = (branches ?? []).filter(
     (b) => staff.isAdmin || staff.roles.some((r) => r.branch_id === b.id),
@@ -34,7 +34,7 @@ export default async function AvailabilityPage({ searchParams }: PageProps<"/men
     supabase.from("menu_categories").select("id, name_en, name_ar").order("sort_order"),
     supabase
       .from("menu_items")
-      .select("id, category_id, name_en, name_ar, price_fils, is_active")
+      .select("id, category_id, name_en, name_ar, price_fils, is_active, pos_id, pos_sold_out")
       .order("sort_order"),
     supabase.from("branch_menu_items").select("*").eq("branch_id", branch.id),
   ]);
@@ -64,7 +64,9 @@ export default async function AvailabilityPage({ searchParams }: PageProps<"/men
       ) : null}
 
       {(categories ?? []).map((c) => {
-        const rows = (items ?? []).filter((i) => i.category_id === c.id && i.is_active);
+        const rows = (items ?? []).filter(
+          (i) => i.category_id === c.id && i.is_active && (!branch.pos_branch_name || i.pos_id),
+        );
         if (!rows.length) return null;
         return (
           <Card key={c.id} className="overflow-x-auto">
@@ -92,6 +94,8 @@ export default async function AvailabilityPage({ searchParams }: PageProps<"/men
                       name={localized(i, "name", locale)}
                       basePrice={formatPrice(i.price_fils, locale)}
                       available={o?.is_available ?? true}
+                      fromPos={!!i.pos_id}
+                      posSoldOut={i.pos_sold_out}
                       priceOverrideFils={o?.price_override_fils ?? null}
                       canPrice={canPrice}
                     />

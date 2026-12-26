@@ -18,6 +18,7 @@ export default async function EditCategoryPage({ params }: PageProps<"/menu/cate
       <h1 className="text-2xl font-bold">{t("editCategory")}</h1>
       <CategoryForm
         id={c.id}
+        fromPos={!!c.pos_id}
         initial={{
           nameEn: c.name_en,
           nameAr: c.name_ar,

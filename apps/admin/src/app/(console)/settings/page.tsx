@@ -16,6 +16,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { requireStaff } from "@/lib/staff";
 import { createClient } from "@/lib/supabase/server";
 
+import { PosConnectionCard, type PosStatus } from "./pos-connection";
 import { ProviderForm } from "./provider-form";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -32,11 +33,15 @@ export default async function SettingsPage() {
     getLocale() as Promise<Locale>,
   ]);
   const supabase = await createClient();
-  const { data: providers } = await supabase
-    .from("payment_providers")
-    .select("*")
-    .order("sort_order")
-    .order("created_at");
+  const [{ data: providers }, { data: pos }, { data: branches }] = await Promise.all([
+    supabase.from("payment_providers").select("*").order("sort_order").order("created_at"),
+    supabase.rpc("pos_connection_status"),
+    supabase
+      .from("branches")
+      .select("id, name_en, name_ar, pos_branch_name")
+      .not("pos_branch_name", "is", null)
+      .order("sort_order"),
+  ]);
 
   return (
     <div className="grid max-w-4xl gap-6">
@@ -106,6 +111,15 @@ export default async function SettingsPage() {
       </Card>
 
       <Alert>{t("serverNote")}</Alert>
+
+      <PosConnectionCard
+        status={(pos ?? null) as PosStatus | null}
+        links={(branches ?? []).map((b) => ({
+          id: b.id,
+          name: localized(b, "name", locale),
+          posName: b.pos_branch_name!,
+        }))}
+      />
     </div>
   );
 }

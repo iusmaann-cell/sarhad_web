@@ -240,6 +240,7 @@ export function OrdersBoard({
                         orderNumber={o.order_number}
                         type={o.type}
                         status={o.status}
+                        posOrderLabel={o.pos_order_label}
                         onChanged={(s) => changed(o.id, s)}
                       />
                       {/* Once accepted, the kitchen prints the order. */}

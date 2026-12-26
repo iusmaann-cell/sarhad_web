@@ -54,6 +54,9 @@ export default async function OrderDetailPage({ params }: PageProps<"/orders/[id
           <p className="text-sm text-muted-foreground">
             {when(order.created_at)}
             {order.branch ? ` · ${localized(order.branch, "name", locale)}` : ""}
+            {order.pos_order_label
+              ? ` · ${t("tillNumber", { number: order.pos_order_label })}`
+              : ""}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -73,6 +76,7 @@ export default async function OrderDetailPage({ params }: PageProps<"/orders/[id
             orderNumber={order.order_number}
             type={order.type}
             status={order.status}
+            posOrderLabel={order.pos_order_label}
             size="default"
           />
         </div>
@@ -190,14 +194,16 @@ export default async function OrderDetailPage({ params }: PageProps<"/orders/[id
                     })}
                   </p>
                   {a.notes ? <p className="text-muted-foreground">{a.notes}</p> : null}
-                  <a
-                    href={`https://www.google.com/maps?q=${a.latitude},${a.longitude}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 text-primary underline print:hidden"
-                  >
-                    <MapPin className="size-4" aria-hidden /> {t("openMap")}
-                  </a>
+                  {a.latitude != null && a.longitude != null ? (
+                    <a
+                      href={`https://www.google.com/maps?q=${a.latitude},${a.longitude}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 text-primary underline print:hidden"
+                    >
+                      <MapPin className="size-4" aria-hidden /> {t("openMap")}
+                    </a>
+                  ) : null}
                   {order.eta_minutes ? (
                     <p className="text-muted-foreground">
                       {t("eta", { minutes: order.eta_minutes })}

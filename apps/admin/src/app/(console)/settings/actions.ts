@@ -1,9 +1,10 @@
 "use server";
 
-import { fieldErrors, paymentProviderSchema } from "@sarhad/core";
+import { encodePosConnection, fieldErrors, paymentProviderSchema } from "@sarhad/core";
 import { revalidatePath } from "next/cache";
 
 import type { ActionResult } from "@/lib/action-result";
+import { supabaseEnv } from "@/lib/env";
 import { requireStaff } from "@/lib/staff";
 import { createClient } from "@/lib/supabase/server";
 
@@ -67,4 +68,25 @@ export async function deletePaymentProvider(id: string): Promise<ActionResult> {
   if (error || !data?.length) return { ok: false, message: "notAllowed" };
   revalidatePath("/settings");
   return { ok: true, message: "paymentDeleted" };
+}
+
+/**
+ * Makes a new connection code for the POS. It is shown once and never stored;
+ * a code made before stops working.
+ */
+export async function createPosCode(): Promise<{ ok: true; code: string } | { ok: false }> {
+  if (!(await requireStaff()).isAdmin) return { ok: false };
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("create_pos_key");
+  if (error || !data) return { ok: false };
+  const { url, key } = supabaseEnv();
+  return { ok: true, code: encodePosConnection({ url, publishableKey: key, key: data }) };
+}
+
+export async function disconnectPos(): Promise<{ ok: boolean }> {
+  if (!(await requireStaff()).isAdmin) return { ok: false };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("disconnect_pos");
+  revalidatePath("/settings");
+  return { ok: !error };
 }

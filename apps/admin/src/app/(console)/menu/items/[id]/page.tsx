@@ -31,6 +31,7 @@ export default async function EditItemPage({ params }: PageProps<"/menu/items/[i
       <ItemForm
         id={item.id}
         categories={categories}
+        fromPos={!!item.pos_id}
         initial={{
           categoryId: item.category_id,
           nameEn: item.name_en,

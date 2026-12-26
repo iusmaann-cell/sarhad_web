@@ -22,6 +22,7 @@ export type Database = {
       };
       branches: {
         Row: {
+          pos_branch_name: string | null;
           accepting_orders: boolean;
           accepts_delivery: boolean;
           accepts_pickup: boolean;
@@ -202,6 +203,7 @@ export type Database = {
       };
       orders: {
         Row: {
+          pos_order_label: string | null;
           accepted_at: string | null;
           address: Json | null;
           branch_id: string;
@@ -400,6 +402,7 @@ export type Database = {
       };
       order_items: {
         Row: {
+          pos_id: string | null;
           id: string;
           item_id: string | null;
           line_total_fils: number;
@@ -447,6 +450,7 @@ export type Database = {
       };
       menu_categories: {
         Row: {
+          pos_id: string | null;
           created_at: string;
           description_ar: string | null;
           description_en: string | null;
@@ -471,6 +475,9 @@ export type Database = {
       };
       menu_items: {
         Row: {
+          pickup_price_fils: number | null;
+          pos_id: string | null;
+          pos_sold_out: boolean;
           calories: number | null;
           category_id: string;
           created_at: string;
@@ -513,6 +520,7 @@ export type Database = {
       };
       modifier_groups: {
         Row: {
+          pos_id: string | null;
           created_at: string;
           id: string;
           item_id: string;
@@ -544,6 +552,8 @@ export type Database = {
       };
       modifier_options: {
         Row: {
+          pickup_price_delta_fils: number | null;
+          pos_id: string | null;
           created_at: string;
           group_id: string;
           id: string;
@@ -648,7 +658,13 @@ export type Database = {
         };
         Returns: string;
       };
-      get_branch_menu: { Args: { p_branch_id: string }; Returns: Json };
+      get_branch_menu: {
+        Args: { p_branch_id: string; p_type?: Database["public"]["Enums"]["order_type"] };
+        Returns: Json;
+      };
+      create_pos_key: { Args: Record<PropertyKey, never>; Returns: string };
+      disconnect_pos: { Args: Record<PropertyKey, never>; Returns: undefined };
+      pos_connection_status: { Args: Record<PropertyKey, never>; Returns: Json };
       find_delivery_zone: {
         Args: { p_lat: number; p_lng: number };
         Returns: {

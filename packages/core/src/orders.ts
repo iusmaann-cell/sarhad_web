@@ -304,6 +304,19 @@ export type BoardColumn = "new" | "kitchen" | "ready";
 
 export const BOARD_COLUMNS: BoardColumn[] = ["new", "kitchen", "ready"];
 
+/**
+ * What back office staff can still do with an order. Once the till has it
+ * (it carries the till's order number), it is finished and cancelled there.
+ */
+export function staffStatuses(
+  type: OrderType,
+  status: OrderStatus,
+  posOrderLabel: string | null,
+): OrderStatus[] {
+  const next = nextStatuses(type, status);
+  return posOrderLabel ? next.filter((s) => s !== "completed" && s !== "cancelled") : next;
+}
+
 /** Which column of the live orders board an order sits in (null once it is closed). */
 export function boardColumn(status: OrderStatus): BoardColumn | null {
   switch (status) {
@@ -331,6 +344,7 @@ export const STATUS_ERROR_CODES = [
   "invalid_status",
   "reason_required",
   "awaiting_payment",
+  "pos_managed",
 ] as const;
 export type StatusErrorCode = (typeof STATUS_ERROR_CODES)[number];
 

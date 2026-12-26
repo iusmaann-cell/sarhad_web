@@ -17,6 +17,10 @@ export function AvailabilityRow(props: {
   name: string;
   basePrice: string;
   available: boolean;
+  /** Sent by the POS: the price is set there. */
+  fromPos: boolean;
+  /** Marked sold out on the till, so it cannot be ordered whatever is set here. */
+  posSoldOut: boolean;
   priceOverrideFils: number | null;
   canPrice: boolean;
 }) {
@@ -59,20 +63,22 @@ export function AvailabilityRow(props: {
           <input
             type="checkbox"
             className="size-5 accent-[var(--color-primary)]"
-            checked={available}
-            disabled={pending}
+            checked={available && !props.posSoldOut}
+            disabled={pending || props.posSoldOut}
             aria-label={`${t("available")}: ${props.name}`}
             onChange={(e) => {
               setAvailable(e.target.checked);
               save(e.target.checked, price);
             }}
           />
-          <span className={available ? "text-success" : "text-destructive"}>
-            {available ? t("available") : tm("soldOut")}
+          <span className={available && !props.posSoldOut ? "text-success" : "text-destructive"}>
+            {props.posSoldOut ? t("soldOutOnTill") : available ? t("available") : tm("soldOut")}
           </span>
         </label>
       </td>
-      {props.canPrice ? (
+      {props.canPrice && props.fromPos ? (
+        <td className="p-3 text-xs text-muted-foreground">{t("priceOnPos")}</td>
+      ) : props.canPrice ? (
         <td className="p-3">
           <div className="flex items-center gap-2">
             <Input

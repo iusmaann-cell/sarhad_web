@@ -24,6 +24,7 @@ export type BoardOrder = Pick<
   | "payment_status"
   | "payment_method"
   | "notes"
+  | "pos_order_label"
 > & { address: OrderAddress | null; items: OrderLine[] };
 
 export type OrderDetail = Omit<Tables<"orders">, "address"> & {
@@ -64,7 +65,7 @@ export async function loadBoard(
     supabase
       .from("orders")
       .select(
-        `id, order_number, type, status, customer_name, customer_phone, total_fils, created_at, payment_status, payment_method, notes, address, items:order_items(${ITEM_FIELDS})`,
+        `id, order_number, type, status, customer_name, customer_phone, total_fils, created_at, payment_status, payment_method, notes, pos_order_label, address, items:order_items(${ITEM_FIELDS})`,
       )
       .eq("branch_id", branchId)
       .not("status", "in", "(completed,cancelled)")

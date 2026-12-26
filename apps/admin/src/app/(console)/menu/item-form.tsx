@@ -2,6 +2,7 @@
 
 import { MENU_IMAGES_BUCKET, menuImageUrl } from "@sarhad/core";
 import {
+  Alert,
   Button,
   Card,
   CardContent,
@@ -63,10 +64,13 @@ export function ItemForm({
   id,
   initial,
   categories,
+  fromPos = false,
 }: {
   id: string | null;
   initial: ItemValues;
   categories: { id: string; name: string }[];
+  /** Sent by the POS: only the description, calories and "popular" are edited here. */
+  fromPos?: boolean;
 }) {
   const t = useTranslations("admin");
   const tc = useTranslations("common");
@@ -126,11 +130,13 @@ export function ItemForm({
   return (
     <form onSubmit={submit} className="grid gap-6" noValidate>
       <FormAlert result={result} />
+      {fromPos ? <Alert>{t("fromPosHint")}</Alert> : null}
       <Card>
         <CardContent className="grid gap-4 pt-6 md:grid-cols-2">
           <Field id="i-categoryId" label={t("category")} error={err("categoryId")}>
             <Select
               id="i-categoryId"
+              disabled={fromPos}
               value={v.categoryId}
               onChange={(e) => set("categoryId", e.target.value)}
             >
@@ -144,6 +150,7 @@ export function ItemForm({
           <Field id="i-price" label={t("price")} error={err("price")}>
             <Input
               id="i-price"
+              disabled={fromPos}
               dir="ltr"
               inputMode="decimal"
               value={v.price}
@@ -154,6 +161,7 @@ export function ItemForm({
           <Field id="i-nameEn" label={t("nameEn")} error={err("nameEn")}>
             <Input
               id="i-nameEn"
+              disabled={fromPos}
               dir="ltr"
               value={v.nameEn}
               onChange={(e) => set("nameEn", e.target.value)}
@@ -162,6 +170,7 @@ export function ItemForm({
           <Field id="i-nameAr" label={t("nameAr")} error={err("nameAr")}>
             <Input
               id="i-nameAr"
+              disabled={fromPos}
               dir="rtl"
               value={v.nameAr}
               onChange={(e) => set("nameAr", e.target.value)}
@@ -199,6 +208,7 @@ export function ItemForm({
           <Field id="i-sortOrder" label={t("sortOrder")} error={err("sortOrder")}>
             <Input
               id="i-sortOrder"
+              disabled={fromPos}
               type="number"
               min={0}
               dir="ltr"
@@ -209,6 +219,7 @@ export function ItemForm({
           <div className="flex flex-wrap gap-6 md:col-span-2">
             <Checkbox
               label={t("isActive")}
+              disabled={fromPos}
               checked={v.isActive}
               onChange={(e) => set("isActive", e.target.checked)}
             />
@@ -254,12 +265,12 @@ export function ItemForm({
             <Button
               type="button"
               variant="outline"
-              disabled={uploading}
+              disabled={uploading || fromPos}
               onClick={() => fileRef.current?.click()}
             >
               {uploading ? tc("loading") : t("uploadPhoto")}
             </Button>
-            {v.imagePath ? (
+            {v.imagePath && !fromPos ? (
               <Button type="button" variant="ghost" onClick={() => set("imagePath", "")}>
                 {t("removePhoto")}
               </Button>
@@ -275,7 +286,11 @@ export function ItemForm({
         </CardHeader>
         <CardContent className="grid gap-4">
           {v.modifierGroups.map((g, gi) => (
-            <fieldset key={g.id ?? `new-${gi}`} className="grid gap-3 rounded-lg border p-4">
+            <fieldset
+              key={g.id ?? `new-${gi}`}
+              disabled={fromPos}
+              className="grid gap-3 rounded-lg border p-4"
+            >
               <legend className="px-1 text-sm font-medium">
                 {t("groupName")} {gi + 1}
               </legend>
@@ -418,6 +433,7 @@ export function ItemForm({
             <Button
               type="button"
               variant="outline"
+              disabled={fromPos}
               onClick={() => set("modifierGroups", [...v.modifierGroups, newGroup()])}
             >
               <Plus /> {t("addGroup")}
@@ -433,7 +449,7 @@ export function ItemForm({
         <Button type="button" variant="outline" onClick={() => router.push("/menu")}>
           {tc("back")}
         </Button>
-        {id ? (
+        {id && !fromPos ? (
           <Button
             type="button"
             variant="destructive"
