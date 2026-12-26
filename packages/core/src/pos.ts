@@ -2,7 +2,7 @@
  * The connection code the owner copies from the website back office into the
  * POS back office. It holds everything the POS server needs to reach this
  * website's database: its address, the public key and the connection key.
- * The POS reads the same format (website-connection.ts in the POS backend).
+ * The POS reads the same format (src/website/connection-code.ts in the POS backend).
  */
 const PREFIX = "sarhad-pos.";
 

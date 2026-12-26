@@ -133,6 +133,18 @@ Both apps send security headers (no framing, HSTS, no sniffing) and the back off
 3. Sign in to the back office. Then: create the branch (address, map pin, opening hours, phone), draw the delivery zones with their fees, add the menu with photos, and invite staff from **Staff**.
 4. Place a test order on the website and in the app, move it through the board, and cancel one to check the flow.
 
+### Connect the till (POS) (optional)
+
+The POS server must already run the version with the **Website** page.
+
+1. Add the branch, its opening hours and its delivery areas here first (step 4 above).
+2. In this back office, open **Settings**, go to **Till (POS)** and press **Create connection code**. Copy the code. It is shown once and works like a password: do not send it in a chat or an email.
+3. In the POS back office, open **Settings > Website**, paste the code and press **Connect**.
+4. Tick the items and deals to sell online, then choose the POS branch for each website branch and press **Save**. The menu is here within half a minute.
+5. Place a test order. It rings on the till; accept it there and check that this back office shows it as accepted with the till's number.
+
+A new code stops the old one at once. **Disconnect** gives the branches back to the menu in this back office.
+
 ## 5. Online payments (optional) **(owner: merchant agreement)**
 
 1. Sign up with MyFatoorah or Tap Payments as a Kuwaiti business (they need the commercial licence and a bank account).
