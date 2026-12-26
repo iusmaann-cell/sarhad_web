@@ -53,9 +53,9 @@ export default function CheckoutScreen() {
   const theme = useTheme();
   const { session, loading } = useAuth();
   const { clear } = useCart();
-  const { cart, branch, checked } = useFreshCart();
   const [clientRef] = useState(() => Crypto.randomUUID());
   const [type, setType] = useState<OrderType>("delivery");
+  const { cart, branch, checked } = useFreshCart(type);
   const [saved, setSaved] = useState<Tables<"customer_addresses">[]>([]);
   const [savedId, setSavedId] = useState<string | null>(null);
   const [address, setAddress] = useState<Address>(EMPTY);

@@ -31,7 +31,7 @@ export default async function MenuPage({ params, searchParams }: PageProps<"/[lo
     branches.find((b) => b.id === chosenId) ??
     branches.find((b) => b.slug === sp.branch) ??
     branches[0];
-  const menu = branch ? await getBranchMenu(branch.id) : [];
+  const menu = branch ? await getBranchMenu(branch.id, start?.type) : [];
   const canOrder = Boolean(chosenId && branch?.id === chosenId);
 
   return (

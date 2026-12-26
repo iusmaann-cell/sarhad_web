@@ -88,6 +88,8 @@ export default async function MenuPage() {
                           <p className="flex flex-wrap items-center gap-2 font-medium">
                             {localized(i, "name", locale)}
                             {i.is_featured ? <Badge>{tm("featured")}</Badge> : null}
+                            {i.pos_id ? <Badge variant="secondary">{t("fromPos")}</Badge> : null}
+                            {i.pos_sold_out ? <Badge variant="muted">{tm("soldOut")}</Badge> : null}
                             {!i.is_active ? <Badge variant="muted">{t("hidden")}</Badge> : null}
                           </p>
                           <p className="text-sm text-muted-foreground tabular-nums">

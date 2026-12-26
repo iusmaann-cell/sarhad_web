@@ -1,6 +1,6 @@
 "use client";
 
-import { nextStatuses, type OrderStatus, type OrderType } from "@sarhad/core";
+import { staffStatuses, type OrderStatus, type OrderType } from "@sarhad/core";
 import { Button } from "@sarhad/ui";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -18,6 +18,7 @@ export function StatusActions({
   orderNumber,
   type,
   status,
+  posOrderLabel,
   onChanged,
   size = "sm",
 }: {
@@ -25,6 +26,8 @@ export function StatusActions({
   orderNumber: number;
   type: OrderType;
   status: OrderStatus;
+  /** The till's order number, once the till has the order. */
+  posOrderLabel: string | null;
   /** Called after a successful change; without it the page is refreshed. */
   onChanged?: (status: OrderStatus) => void;
   size?: "sm" | "default";
@@ -33,7 +36,7 @@ export function StatusActions({
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
-  const options = nextStatuses(type, status);
+  const options = staffStatuses(type, status, posOrderLabel);
   const forward = options.find((s): s is Forward => s !== "cancelled");
 
   function run(next: OrderStatus, reason?: string) {
@@ -50,7 +53,7 @@ export function StatusActions({
     });
   }
 
-  if (!options.length) return null;
+  if (!options.length && !posOrderLabel) return null;
 
   return (
     <div className="grid gap-1">
@@ -60,13 +63,18 @@ export function StatusActions({
             {t(`action.${forward}`)}
           </Button>
         ) : null}
-        <CancelDialog
-          orderNumber={orderNumber}
-          pending={pending}
-          size={size}
-          onConfirm={(reason) => run("cancelled", reason)}
-        />
+        {options.includes("cancelled") ? (
+          <CancelDialog
+            orderNumber={orderNumber}
+            pending={pending}
+            size={size}
+            onConfirm={(reason) => run("cancelled", reason)}
+          />
+        ) : null}
       </div>
+      {posOrderLabel ? (
+        <p className="text-xs text-muted-foreground">{t("onTill", { number: posOrderLabel })}</p>
+      ) : null}
       {error ? (
         <p className="text-xs text-destructive" role="alert">
           {t(`errors.${error as "unknown"}`)}

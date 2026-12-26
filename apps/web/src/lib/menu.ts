@@ -1,6 +1,6 @@
 import "server-only";
 
-import type { BranchMenu, OpeningHours, Tables } from "@sarhad/core";
+import type { BranchMenu, OpeningHours, OrderType, Tables } from "@sarhad/core";
 
 import { hasSupabaseEnv } from "./env";
 import { createClient } from "./supabase/server";
@@ -39,10 +39,14 @@ export async function getBranches(): Promise<PublicBranch[]> {
   }));
 }
 
-export async function getBranchMenu(branchId: string): Promise<BranchMenu> {
+/** Delivery and pickup can have different prices, so the menu depends on both. */
+export async function getBranchMenu(
+  branchId: string,
+  type: OrderType = "delivery",
+): Promise<BranchMenu> {
   if (!hasSupabaseEnv()) return [];
   const supabase = await createClient();
-  const { data } = await supabase.rpc("get_branch_menu", { p_branch_id: branchId });
+  const { data } = await supabase.rpc("get_branch_menu", { p_branch_id: branchId, p_type: type });
   return (data ?? []) as unknown as BranchMenu;
 }
 
